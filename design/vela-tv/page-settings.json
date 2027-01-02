@@ -1,0 +1,82 @@
+{
+  "screens": {
+    "home.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "detail.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "settings.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "player.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "search.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "live.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "epg.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "sources.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "onboarding.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "history.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "states.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    },
+    "recommend.html": {
+      "original": {
+        "kind": "app",
+        "size": "1920x1080"
+      }
+    }
+  },
+  "devices": [
+    "390x844",
+    "1280x720",
+    "1920x1080"
+  ],
+  "format": "dsh-design-studio/page-settings@1"
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="info">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="info:节目信息浮层, zap:换台大数字, picker:选台栏, reconnect:断流重连">
+<title>直播 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 入口即全屏播放上次观看的频道；选台栏收起，按左/菜单展开 -->
+<div class="live-stage">
+  <div class="frame"><img src="assets/ai-photo-scenery-03.jpg" alt="航拍碧绿海滩（直播画面示意）" style="object-position:64% 50%"></div>
+
+  <div class="live-top">
+    <a class="back-btn" href="home.html" aria-label="返回首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg>
+    </a>
+    <span class="lt-name">CCTV-5 体育</span>
+    <span class="spacer"></span>
+    <span class="chip"><span class="live-dot"></span>直播</span>
+    <span class="chip">1080P · 线路一</span>
+  </div>
+
+  <!-- 换台时频道号大数字淡入约 2.5 秒 -->
+  <div class="live-zap" id="zap" aria-hidden="true">
+    <span class="num" id="zapNum">05</span>
+    <span class="nm" id="zapName">CCTV-5 体育</span>
+  </div>
+
+  <!-- 底部节目信息浮层：台标 + 频道名、当前节目、进度、下一个节目 -->
+  <div class="live-info">
+    <div class="li-head">
+      <span class="li-logo">5</span>
+      <span class="li-chno">05</span>
+      <span class="li-chname">CCTV-5 体育</span>
+      <span class="li-badge"><i></i>直播</span>
+    </div>
+    <div class="li-now">天下足球 · 欧洲冠军联赛集锦</div>
+    <div class="li-progress">
+      <span>20:05</span>
+      <span class="track"><i style="--p:38%"></i></span>
+      <span>还剩 42 分钟 · 21:30 结束</span>
+    </div>
+    <div class="li-next">
+      <span class="lab">接下来</span>
+      <span class="ttl">体育世界</span>
+      <span class="tm">21:30 – 22:15</span>
+    </div>
+    <div class="li-hint">
+      <span><kbd>上</kbd> <kbd>下</kbd> 换台</span>
+      <span><kbd>左</kbd> 选台</span>
+      <span><kbd>右</kbd> 节目单</span>
+      <span><kbd>OK</kbd> 信息</span>
+    </div>
+  </div>
+
+  <!-- 断流重连：保留最后一帧，约 10 秒后提示重连并自动重试，恢复后提示消失 -->
+  <div class="reconnect" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <strong>正在重新连接…</strong>
+    <span>CCTV-5 体育 · 网络波动，画面暂时停住</span>
+  </div>
+</div>
+
+<!-- 选台栏：按左键/菜单展开，画面平滑缩到右侧继续播；焦点停留约 300–500ms 后才切预览流 -->
+<aside class="zap-panel" aria-label="选台">
+  <div class="zp-head">
+    <h2>选台</h2>
+    <div class="grp" role="group" aria-label="频道分组">
+      <button type="button" aria-pressed="true">央视</button>
+      <button type="button" aria-pressed="false">卫视</button>
+      <button type="button" aria-pressed="false">地方</button>
+      <button type="button" aria-pressed="false">其他</button>
+    </div>
+  </div>
+  <div class="zap-list">
+    <button class="zap-row" type="button" data-no="01" data-name="CCTV-1 综合" data-prog="新闻联播 · 还剩 12 分钟" data-p="74" data-img="assets/ai-photo-scenery-01.jpg">
+      <span class="no">01</span><span class="logo">1</span>
+      <span class="zp-main"><span class="nm">CCTV-1 综合</span><span class="cur">新闻联播 · 还剩 12 分钟</span><span class="zp-bar"><i style="--p:74%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+    <button class="zap-row" type="button" data-no="02" data-name="CCTV-2 财经" data-prog="经济半小时 · 还剩 26 分钟" data-p="52" data-img="assets/ai-photo-scenery-02.jpg">
+      <span class="no">02</span><span class="logo">2</span>
+      <span class="zp-main"><span class="nm">CCTV-2 财经</span><span class="cur">经济半小时 · 还剩 26 分钟</span><span class="zp-bar"><i style="--p:52%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+    <button class="zap-row" type="button" aria-current="true" data-no="05" data-name="CCTV-5 体育" data-prog="天下足球 · 还剩 42 分钟" data-p="38" data-img="assets/ai-photo-scenery-03.jpg">
+      <span class="no">05</span><span class="logo">5</span>
+      <span class="zp-main"><span class="nm">CCTV-5 体育</span><span class="cur">天下足球 · 还剩 42 分钟</span><span class="zp-bar"><i style="--p:38%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+    <button class="zap-row" type="button" data-no="06" data-name="CCTV-6 电影" data-prog="暂无节目单" data-p="0" data-img="assets/ai-photo-scenery-07.jpg">
+      <span class="no">06</span><span class="logo">6</span>
+      <span class="zp-main"><span class="nm">CCTV-6 电影</span><span class="cur">暂无节目单</span><span class="zp-bar"><i style="--p:0%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+    <button class="zap-row" type="button" data-no="08" data-name="CCTV-8 电视剧" data-prog="长夜将明 第 4 集 · 还剩 9 分钟" data-p="86" data-img="assets/ai-photo-scenery-08.jpg">
+      <span class="no">08</span><span class="logo">8</span>
+      <span class="zp-main"><span class="nm">CCTV-8 电视剧</span><span class="cur">长夜将明 第 4 集 · 还剩 9 分钟</span><span class="zp-bar"><i style="--p:86%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+    <button class="zap-row" type="button" data-no="10" data-name="CCTV-10 科教" data-prog="暂无节目单" data-p="0" data-img="assets/ai-photo-scenery-04.jpg">
+      <span class="no">10</span><span class="logo">10</span>
+      <span class="zp-main"><span class="nm">CCTV-10 科教</span><span class="cur">暂无节目单</span><span class="zp-bar"><i style="--p:0%"></i></span></span>
+      <svg class="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg>
+    </button>
+  </div>
+  <div class="zp-foot">当前测试源没有 EPG，节目单显示「暂无」，不伪造节目。<br><a href="epg.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">打开节目单</a> · 上/下键换台，右键看节目单</div>
+</aside>
+
+<script>
+  const root = document.documentElement;
+  const stage = document.querySelector('.live-stage');
+  const zap = document.getElementById('zap');
+  const zapNum = document.getElementById('zapNum');
+  const zapName = document.getElementById('zapName');
+  const rows = [...document.querySelectorAll('.zap-row')];
+  const zapPanel = document.querySelector('.zap-panel');
+  const grpButtons = [...document.querySelectorAll('.zp-head .grp button')];
+  const info = {
+    chname: document.querySelector('.li-chname'), chno: document.querySelector('.li-chno'), logo: document.querySelector('.li-logo'),
+    now: document.querySelector('.li-now'), prog: document.querySelector('.li-progress'), next: document.querySelector('.li-next'), frameImg: document.querySelector('.frame img'),
+    ltName: document.querySelector('.lt-name')
+  };
+  let current = 2, hideTimer = null;
+
+  function showInfo() {
+    root.dataset.state = 'info';
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { if (root.dataset.state === 'info') root.dataset.state = 'clean'; }, 5000);
+  }
+  // 节目信息 5 秒自动隐藏（点画面/OK 再呼出）
+  function applyRow(r, silent) {
+    current = rows.indexOf(r);
+    rows.forEach(x => x.setAttribute('aria-current', String(x === r)));
+    const { no, name, prog, p, img } = r.dataset;
+    info.chname.textContent = name; info.chno.textContent = no; info.logo.textContent = no.replace(/^0/, '');
+    info.ltName.textContent = name;
+    info.frameImg.src = img;
+    if (prog === '暂无节目单') {
+      info.now.textContent = '节目单暂无';
+      info.prog.style.display = 'none';
+      info.next.style.display = 'none';
+    } else {
+      info.now.textContent = prog.split(' · ')[0];
+      info.prog.style.display = '';
+      info.next.style.display = '';
+      info.prog.querySelector('.track i').style.setProperty('--p', p + '%');
+      info.prog.querySelector('span:last-child').textContent = prog.split(' · ')[1] || '';
+    }
+    // 换台大数字：淡入 2.5 秒
+    zapNum.textContent = no; zapName.textContent = name;
+    zap.classList.remove('zap-anim'); void zap.offsetWidth; zap.classList.add('zap-anim');
+    if (!silent) {
+      // 焦点停留约 300–500ms 再切预览流（此处即换台）
+      showInfo();
+    }
+  }
+  rows.forEach(r => {
+    r.addEventListener('mouseenter', () => rows.forEach(x => x.toggleAttribute('data-focused', x === r)));
+    r.addEventListener('focus', () => rows.forEach(x => x.toggleAttribute('data-focused', x === r)));
+    r.addEventListener('click', () => { applyRow(r); root.dataset.state = 'info'; showInfo(); });
+  });
+  grpButtons.forEach(b => b.addEventListener('click', () => grpButtons.forEach(x => x.setAttribute('aria-pressed', String(x === b)))));
+  // 默认焦点落在当前频道行（选台栏展开时）
+  rows[current].setAttribute('data-focused', '');
+  stage.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    if (root.dataset.state === 'clean' || root.dataset.state === 'info') {
+      root.dataset.state = root.dataset.state === 'clean' ? 'info' : 'clean';
+      if (root.dataset.state === 'info') showInfo();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') root.dataset.state = 'clean';
+    if (e.key === 'ArrowLeft') { root.dataset.state = 'picker'; rows[current].setAttribute('data-focused', ''); }
+    if (root.dataset.state === 'picker') {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const n = (current + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length;
+        rows.forEach((x, i) => x.toggleAttribute('data-focused', i === n));
+        // 焦点停留约 300–500ms 再切预览流
+        clearTimeout(window.__previewTimer);
+        window.__previewTimer = setTimeout(() => applyRow(rows[n], true), 400);
+        return;
+      }
+      if (e.key === 'Enter') { applyRow(rows[current], true); root.dataset.state = 'info'; showInfo(); return; }
+    }
+    if (e.key === 'ArrowRight') location.href = 'epg.html';
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const n = (current + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length;
+      applyRow(rows[n]);
+    }
+  });
+  // 初始：节目信息浮层 5 秒后自动隐藏（设计台通过 dsh-states 切 data-state 预览各状态）
+  hideTimer = setTimeout(() => { if (root.dataset.state === 'info') root.dataset.state = 'clean'; }, 5000);
+</script>
+</body>
+</html>

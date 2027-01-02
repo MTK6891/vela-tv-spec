@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-cat="appearance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="appearance:外观, playback:播放, source:源, about:关于">
+<title>设置 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app page-surface">
+
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="brand" aria-hidden="true">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </span>
+  </header>
+
+  <main class="settings-layout">
+    <!-- 左侧分类：只切当前分类，右边只显示该分类的设置项 -->
+    <aside class="settings-side" aria-label="设置分类">
+      <button class="cat-chip" type="button" data-cat-btn="appearance" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        外观
+      </button>
+      <button class="cat-chip" type="button" data-cat-btn="playback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5l-5 2.5z" fill="currentColor" stroke="none"/></svg>
+        播放
+      </button>
+      <button class="cat-chip" type="button" data-cat-btn="source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8 -4.5v-9z"/><path d="M4 7.5l8 4.5l8 -4.5"/><path d="M12 12v9"/></svg>
+        源
+      </button>
+      <button class="cat-chip" type="button" data-cat-btn="about">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
+        关于
+      </button>
+    </aside>
+
+    <div class="settings-main">
+      <h1 class="settings-title">设置</h1>
+      <p class="settings-note">只放必要的选项，改完立即生效。</p>
+
+      <!-- ══ 外观 ══ -->
+      <div class="srow seg" data-cat="appearance" data-active="true" data-focused="true" data-setting="nav-mode">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M7 9h4"/><path d="M14 9h3"/><path d="M7 14h3"/><path d="M13 14h4"/></svg></span>
+        <span class="st"><strong>导航栏样式</strong><small>顶部五个入口怎么显示</small></span>
+        <div class="segment" role="group" aria-label="导航栏样式">
+          <button type="button" aria-pressed="true" data-mode="both">图标 + 文字</button>
+          <button type="button" aria-pressed="false" data-mode="icon">仅图标</button>
+          <button type="button" aria-pressed="false" data-mode="text">仅文字</button>
+        </div>
+      </div>
+
+      <div class="srow seg" data-cat="appearance" data-setting="accent">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor" stroke="none"/><path d="M12 21a3 3 0 0 0 0 -6"/></svg></span>
+        <span class="st"><strong>主题色</strong><small>用在选中胶囊、开关与进度上</small></span>
+        <div class="segment" role="group" aria-label="主题色">
+          <button type="button" aria-pressed="true" data-accent="white"><span class="swatch" style="background:#f5f5f5;color:#f5f5f5"></span>中性白</button>
+          <button type="button" aria-pressed="false" data-accent="ocean"><span class="swatch" style="background:#a9cbe8;color:#a9cbe8"></span>海蓝</button>
+          <button type="button" aria-pressed="false" data-accent="jade"><span class="swatch" style="background:#9fd6c4;color:#9fd6c4"></span>青玉</button>
+          <button type="button" aria-pressed="false" data-accent="amber"><span class="swatch" style="background:#ecd2a0;color:#ecd2a0"></span>琥珀</button>
+        </div>
+      </div>
+
+      <div class="srow seg" data-cat="appearance" data-setting="density">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg></span>
+        <span class="st"><strong>布局密度</strong><small>每屏显示多少张卡片</small></span>
+        <div class="segment" role="group" aria-label="布局密度">
+          <button type="button" aria-pressed="true">舒适</button>
+          <button type="button" aria-pressed="false">紧凑</button>
+        </div>
+      </div>
+
+      <div class="srow seg" data-cat="appearance" data-setting="subtitle-style">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h5"/><path d="M15 15h2"/><path d="M7 11h2"/><path d="M12 11h5"/></svg></span>
+        <span class="st"><strong>字幕样式</strong><small>字号与描边，播放时直接生效</small></span>
+        <div class="segment" role="group" aria-label="字幕样式">
+          <button type="button" aria-pressed="true">标准</button>
+          <button type="button" aria-pressed="false">描边</button>
+          <button type="button" aria-pressed="false">大号</button>
+          <button type="button" aria-pressed="false">高对比</button>
+        </div>
+      </div>
+
+      <button class="srow" type="button" data-cat="appearance" data-setting="reduced-motion" aria-pressed="false">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l3 -7l4 14l3 -7h2"/></svg></span>
+        <span class="st"><strong>减弱动画</strong><small>关掉模糊、软阴影与主推轮播；焦点放大和按压反馈保留</small></span>
+        <span class="switch" aria-checked="false" role="switch" aria-label="减弱动画"></span>
+      </button>
+
+      <!-- ══ 播放 ══ -->
+      <button class="srow" type="button" data-cat="playback" data-setting="ad-skip" aria-pressed="true">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7l-7 7"/><path d="M13 5l7 7l-7 7"/></svg></span>
+        <span class="st"><strong>广告过滤</strong><small>自动跳过插播广告分片，原片时长不变</small></span>
+        <span class="switch" aria-checked="true" role="switch" aria-label="广告过滤"></span>
+      </button>
+
+      <button class="srow" type="button" data-cat="playback" data-setting="auto-switch" aria-pressed="true">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13"/><path d="M14 4l3 3l-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3l3 3"/></svg></span>
+        <span class="st"><strong>线路无响应自动换线</strong><small>当前线路无响应时自动切到下一条；这个源都不行就换另一个源</small></span>
+        <span class="switch" aria-checked="true" role="switch" aria-label="线路无响应自动换线"></span>
+      </button>
+
+      <!-- ══ 源 ══ -->
+      <a class="srow" href="sources.html" data-cat="source" data-setting="update-now">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0 -14.9 -4"/><path d="M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 4"/><path d="M20 19v-4h-4"/></svg></span>
+        <span class="st"><strong>立即更新源</strong><small>上次更新 02:10 · 点播 6 个源，直播 1 个源</small></span>
+        <span class="sv">立即更新
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="srow" href="sources.html" data-cat="source" data-setting="sources">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8 -4.5v-9z"/><path d="M4 7.5l8 4.5l8 -4.5"/><path d="M12 12v9"/></svg></span>
+        <span class="st"><strong>源状态</strong><small>查看每个源的可用、不支持与失败情况，检查并只启用可用的源</small></span>
+        <span class="sv">6 个可用
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+        </span>
+      </a>
+
+      <!-- 自己导入源：手机扫描电视上的二维码，把源推到电视上导入 -->
+      <div class="srow-card" data-cat="source" data-setting="import-source">
+        <div class="sc-head">
+          <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/><path d="M17 20h-3"/></svg></span>
+          <span class="st"><strong>自己导入源</strong><small>用手机扫一下，把单仓 JSON、多仓或 M3U 地址推到电视上导入</small></span>
+        </div>
+        <div class="sc-body">
+          <div class="qr" aria-hidden="true">
+            <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+              <rect width="29" height="29" fill="#fff"/>
+              <g fill="#111113">
+                <rect x="1" y="1" width="7" height="7"/><rect x="2" y="2" width="5" height="5" fill="#fff"/><rect x="3" y="3" width="3" height="3"/>
+                <rect x="21" y="1" width="7" height="7"/><rect x="22" y="2" width="5" height="5" fill="#fff"/><rect x="23" y="3" width="3" height="3"/>
+                <rect x="1" y="21" width="7" height="7"/><rect x="2" y="22" width="5" height="5" fill="#fff"/><rect x="3" y="23" width="3" height="3"/>
+                <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/>
+                <rect x="9" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/>
+                <rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/>
+                <rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/>
+                <rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/>
+                <rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/>
+                <rect x="10" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/>
+                <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/>
+                <rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/>
+                <rect x="1" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/>
+                <rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/>
+                <rect x="1" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/>
+                <rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/>
+                <rect x="1" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/>
+                <rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/>
+                <rect x="1" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/>
+                <rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/>
+                <rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/>
+                <rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/>
+                <rect x="9" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/>
+                <rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/>
+                <rect x="9" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/>
+                <rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/>
+                <rect x="9" y="25" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/>
+                <rect x="10" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/>
+                <rect x="9" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/>
+                <rect x="21" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/>
+                <rect x="22" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/>
+                <rect x="21" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+                <rect x="22" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/>
+                <rect x="21" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/>
+                <rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/>
+                <rect x="21" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/>
+                <rect x="22" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/>
+                <rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/>
+                <rect x="21" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/>
+                <rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/>
+                <rect x="21" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/>
+                <rect x="22" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/>
+                <rect x="21" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/>
+                <rect x="22" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/>
+                <rect x="21" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+                <rect x="22" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/>
+                <rect x="21" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="sc-txt">
+            <strong>用手机扫码，把源推送到电视</strong>
+            <span>手机和电视连同一个 Wi-Fi，扫码打开页面，粘贴单仓 JSON、多仓或 M3U 地址并发送，电视收到后会出现在「源状态」里。<br><code>http://192.168.1.20:8080/import</code></span>
+          </div>
+        </div>
+        <div class="sc-actions">
+          <span class="sc-state" id="importState">等待手机推送…</span>
+          <span style="flex:1"></span>
+          <button class="btn btn-fill btn-sm" type="button" id="importDemo">模拟收到推送</button>
+          <button class="btn btn-primary btn-sm" type="button" id="importConfirm">导入到源</button>
+        </div>
+      </div>
+
+      <!-- ══ 关于 ══ -->
+      <div class="srow" data-cat="about" data-setting="version">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8 -4.5v-9z"/><path d="M9 12l2 2l4 -4"/></svg></span>
+        <span class="st"><strong>Vela TV</strong><small>轻巧的安卓电视播放器，不内置任何影视内容</small></span>
+        <span class="sv">版本 0.1.0-dev</span>
+      </div>
+
+      <div class="srow" data-cat="about" data-setting="license">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13h-14z"/><path d="M15 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span>
+        <span class="st"><strong>GPL-3.0 许可</strong><small>本应用开源，衍生作品同样以 GPL-3.0 发布</small></span>
+        <span class="sv">查看许可文本</span>
+      </div>
+
+      <div class="srow" data-cat="about" data-setting="repo">
+        <span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.2 -4 -2 -6 -2.5"/><path d="M15 21v-3.6a3 3 0 0 0 -.9 -2.4c3 -.3 6.2 -1.5 6.2 -6.8a5.3 5.3 0 0 0 -1.5 -3.7a4.9 4.9 0 0 0 -.1 -3.7s-1.2 -.4 -3.9 1.5a13.4 13.4 0 0 0 -7 0c-2.7 -1.9 -3.9 -1.5 -3.9 -1.5a4.9 4.9 0 0 0 -.1 3.7a5.3 5.3 0 0 0 -1.5 3.7c0 5.3 3.2 6.5 6.2 6.8a3 3 0 0 0 -.9 2.3v3.7"/></svg></span>
+        <span class="st"><strong>源仓库地址</strong><small>github.com/MTK6891/tv-app-sources</small></span>
+        <span class="sv">公开仓库</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ── 顶部胶囊滑块 ──
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+
+  // ── 左侧分类：只显示当前分类的设置项（data-cat） ──
+  const root = document.documentElement;
+  const catBtns = [...document.querySelectorAll('[data-cat-btn]')];
+  const catItems = [...document.querySelectorAll('.settings-main > [data-cat]')];
+  function showCat(cat) {
+    root.dataset.cat = cat;
+    catBtns.forEach(b => b.setAttribute('aria-current', String(b.dataset.catBtn === cat)));
+    catItems.forEach(el => el.setAttribute('data-active', String(el.dataset.cat === cat)));
+    // 焦点默认落在当前分类的第一项
+    const first = catItems.find(el => el.dataset.cat === cat);
+    catItems.forEach(el => el.setAttribute('data-focused', 'false'));
+    if (first) first.setAttribute('data-focused', 'true');
+  }
+  catBtns.forEach(b => b.addEventListener('click', () => showCat(b.dataset.catBtn)));
+  // URL ?state=playback|source|about 直接看某分类
+  const qs = new URLSearchParams(location.search).get('state');
+  showCat(qs && catBtns.some(b => b.dataset.catBtn === qs) ? qs : (root.dataset.cat || 'appearance'));
+
+  // ── 行聚焦：整行反白（RowFocused），焦点离开后恢复 RowFill ──
+  const rows = [...document.querySelectorAll('.srow')];
+  document.addEventListener('focusin', e => {
+    const row = e.target.closest('.srow');
+    rows.forEach(r => r.setAttribute('data-focused', String(r === row)));
+  });
+
+  // ── 分段选择：同组互斥 ──
+  document.querySelectorAll('.segment').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const key = seg.closest('.srow').dataset.setting;
+      if (key === 'nav-mode') { tabbar.dataset.mode = b.dataset.mode; placePill(); }
+      if (key === 'accent') {
+        const a = b.dataset.accent;
+        if (a === 'white') delete root.dataset.accent; else root.dataset.accent = a;
+      }
+    });
+  });
+
+  // ── 开关：减弱动画 / 广告过滤 / 线路无响应自动换线 ──
+  document.querySelectorAll('.srow[data-setting="reduced-motion"], .srow[data-setting="ad-skip"], .srow[data-setting="auto-switch"]').forEach(row => {
+    row.addEventListener('click', () => {
+      const sw = row.querySelector('.switch');
+      const on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(on));
+      row.setAttribute('aria-pressed', String(on));
+      if (row.dataset.setting === 'reduced-motion') root.dataset.reducedMotion = String(on);
+    });
+  });
+
+  // ── 自己导入源：手机扫码推送（演示：模拟收到一条待确认的源） ──
+  const importState = document.getElementById('importState');
+  const demoBtn = document.getElementById('importDemo');
+  const confirmBtn = document.getElementById('importConfirm');
+  demoBtn.addEventListener('click', () => {
+    importState.textContent = '收到推送：https://example.org/my-vod.json（单仓）· 等待确认';
+    importState.style.color = '#fff';
+    demoBtn.disabled = true;
+    confirmBtn.disabled = false;
+  });
+  confirmBtn.addEventListener('click', () => {
+    if (demoBtn.disabled) {
+      importState.textContent = '已导入 · 已出现在「源状态」里，默认未启用';
+      importState.style.color = 'var(--ok)';
+      demoBtn.disabled = false;
+      demoBtn.textContent = '再推一条';
+    }
+  });
+</script>
+</body>
+</html>

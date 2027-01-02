@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="default:焦点在进度条, more:更多菜单, subtitle:字幕, audio:音轨, speed:倍速, aspect:画面比例, stream:流信息, hidden:控制层收起">
+<title>播放 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="player" id="player">
+
+  <!-- 影片画面（静止示意帧） -->
+  <div class="stage"><img src="assets/ai-photo-scenery-02.jpg" alt="蓝调时刻的城市天际线" style="object-position:60% 42%"></div>
+  <p class="sub-line" aria-label="字幕示例">「你听见了吗？那是三年前的声音。」</p>
+
+  <!-- 线路无响应自动换线：播放页只显示状态弹窗，开关在 设置 → 播放 -->
+  <div class="p-switch" id="pSwitch" data-show="false" data-phase="checking" role="status" aria-live="polite">
+    <span class="sw-ic" id="swIc" aria-hidden="true"><i class="sw-spin"></i></span>
+    <span class="sw-txt">
+      <strong id="swTitle">线路无响应</strong>
+      <span id="swBody">正在自动切换线路…</span>
+    </span>
+  </div>
+
+  <!-- 顶部：返回 + 片名 / 当前集与线路 + 画质 -->
+  <div class="p-top">
+    <a class="back-btn" href="detail.html" aria-label="返回详情">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg>
+    </a>
+    <div class="pt-title">
+      <strong>长夜将明</strong>
+      <span id="ptSub">第 4 集 · 线路一 · 蓝光</span>
+    </div>
+    <span class="spacer"></span>
+    <span class="chip">1080P</span>
+    <span class="chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 21h8"/></svg>
+      <span id="lineChipTxt">线路一 · 蓝光</span>
+    </span>
+  </div>
+
+  <!-- 底部：进度条 + 圆形按钮排 -->
+  <div class="p-bottom">
+    <div class="timeline" data-focused="true" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" aria-valuetext="已播 00:27:42，共 01:31:00" tabindex="0" style="--p:32%;--buf:52%">
+      <span class="seek-tip">00:27:42</span>
+      <div class="track">
+        <span class="buffered"></span>
+        <span class="played"></span>
+        <span class="knob"></span>
+      </div>
+      <div class="times">
+        <span>00:27:42</span>
+        <span>-01:03:18</span>
+      </div>
+    </div>
+
+    <div class="p-buttons" role="toolbar" aria-label="播放控制">
+      <button class="pbtn primary" type="button" data-act="toggle" aria-label="暂停">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+      </button>
+      <span class="spacer"></span>
+      <!-- 线路总有；字幕/音轨有可选才出现；更多永远在 -->
+      <button class="pbtn" type="button" data-act="lines" title="演示：模拟当前线路无响应，自动换线">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+        <span id="lineBtnTxt">线路一 · 蓝光</span>
+      </button>
+      <button class="pbtn" type="button" data-act="subtitle" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h5"/><path d="M15 15h2"/><path d="M7 11h2"/><path d="M12 11h5"/></svg>
+        字幕
+      </button>
+      <button class="pbtn" type="button" data-act="audio" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4v-12l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+        音轨
+      </button>
+      <button class="pbtn" type="button" data-act="more" aria-haspopup="menu">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        更多
+      </button>
+    </div>
+  </div>
+
+  <!-- 更多菜单：从「更多」按钮旁向上长出 -->
+  <div class="p-menu" role="menu" aria-label="更多">
+    <div class="pm-title">更多</div>
+    <button class="pm-item" type="button" role="menuitem" data-go="default">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5 -5.8"/><path d="M4 4v4.5h4.5"/></svg>
+      从头播放
+    </button>
+    <button class="pm-item" type="button" role="menuitem" data-go="default">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l9 7l-9 7z"/><path d="M18 5v14"/></svg>
+      下一集
+      <span class="det">第 5 集</span>
+    </button>
+    <button class="pm-item" type="button" role="menuitem" data-go="speed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4 -5"/></svg>
+      倍速
+      <span class="det">1.0×</span>
+    </button>
+    <button class="pm-item" type="button" role="menuitem" data-go="aspect">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 9h8v6h-8z"/></svg>
+      画面比例
+      <span class="det">适应屏幕</span>
+    </button>
+    <div class="pm-sep"></div>
+    <button class="pm-item" type="button" role="menuitem" data-go="stream">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
+      流信息
+    </button>
+  </div>
+
+  <!-- 子面板：字幕 -->
+  <div class="p-sheet" data-sheet="subtitle" role="dialog" aria-label="字幕">
+    <div class="ps-head"><h2>字幕</h2><button class="back" type="button" data-go="more">返回</button></div>
+    <div class="opt-group">
+      <h3>可选字幕（来自当前线路）</h3>
+      <div class="opt-row">
+        <button class="opt" type="button" aria-pressed="true">简体中文</button>
+        <button class="opt" type="button" aria-pressed="false">英文</button>
+        <button class="opt" type="button" aria-pressed="false">关闭</button>
+      </div>
+      <p class="opt-note">字号、描边在 设置 → 外观 → 字幕样式 里调整。</p>
+    </div>
+  </div>
+
+  <!-- 子面板：音轨 -->
+  <div class="p-sheet" data-sheet="audio" role="dialog" aria-label="音轨">
+    <div class="ps-head"><h2>音轨</h2><button class="back" type="button" data-go="more">返回</button></div>
+    <div class="opt-group">
+      <h3>可选音轨</h3>
+      <div class="opt-row">
+        <button class="opt" type="button" aria-pressed="true">国语 · 立体声</button>
+        <button class="opt" type="button" aria-pressed="false">粤语</button>
+        <button class="opt" type="button" aria-pressed="false">原声</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 子面板：倍速 -->
+  <div class="p-sheet" data-sheet="speed" role="dialog" aria-label="倍速">
+    <div class="ps-head"><h2>倍速</h2><button class="back" type="button" data-go="more">返回</button></div>
+    <div class="opt-group">
+      <h3>播放速度</h3>
+      <div class="opt-row">
+        <button class="opt" type="button" aria-pressed="false">0.5×</button>
+        <button class="opt" type="button" aria-pressed="false">0.75×</button>
+        <button class="opt" type="button" aria-pressed="true">1.0×</button>
+        <button class="opt" type="button" aria-pressed="false">1.25×</button>
+        <button class="opt" type="button" aria-pressed="false">1.5×</button>
+        <button class="opt" type="button" aria-pressed="false">2.0×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 子面板：画面比例 -->
+  <div class="p-sheet" data-sheet="aspect" role="dialog" aria-label="画面比例">
+    <div class="ps-head"><h2>画面比例</h2><button class="back" type="button" data-go="more">返回</button></div>
+    <div class="opt-group">
+      <h3>画面怎么适配屏幕</h3>
+      <div class="opt-row">
+        <button class="opt" type="button" aria-pressed="true">适应屏幕</button>
+        <button class="opt" type="button" aria-pressed="false">填充屏幕</button>
+        <button class="opt" type="button" aria-pressed="false">原始比例</button>
+        <button class="opt" type="button" aria-pressed="false">16:9</button>
+        <button class="opt" type="button" aria-pressed="false">4:3</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 子面板：流信息 -->
+  <div class="p-sheet" data-sheet="stream" role="dialog" aria-label="流信息">
+    <div class="ps-head"><h2>流信息</h2><button class="back" type="button" data-go="more">返回</button></div>
+    <dl class="stream-info">
+      <div><dt>线路</dt><dd>线路一 · 蓝光</dd></div>
+      <div><dt>容器</dt><dd>HLS · m3u8</dd></div>
+      <div><dt>视频编码</dt><dd>H.264 High</dd></div>
+      <div><dt>分辨率</dt><dd>1920 × 1080</dd></div>
+      <div><dt>帧率</dt><dd>25 fps</dd></div>
+      <div><dt>码率</dt><dd>约 4.2 Mbps</dd></div>
+      <div><dt>已缓冲</dt><dd>01:12</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  // 状态机：default（焦点在进度条）/ hidden（控制层收起）/ more / subtitle / audio / speed / aspect / stream
+  const root = document.documentElement;
+  const setState = s => { root.dataset.state = s; };
+
+  // 按钮排
+  document.querySelectorAll('.pbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      const act = b.dataset.act;
+      if (act === 'more') return setState('more');
+      if (act === 'subtitle') return setState('subtitle');
+      if (act === 'audio') return setState('audio');
+      if (act === 'lines') { setState('default'); simulateLineDrop(); return; }
+      // 播放 / 暂停
+      const on = b.getAttribute('aria-label') !== '暂停';
+      b.setAttribute('aria-label', on ? '暂停' : '播放');
+      b.innerHTML = on
+        ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg>';
+    });
+  });
+
+  // 菜单项 → 子面板或执行动作
+  document.querySelectorAll('.pm-item, .p-sheet .back').forEach(el => {
+    el.addEventListener('click', () => {
+      const go = el.dataset.go;
+      if (go) setState(go);
+    });
+  });
+
+  // 选项单选：同组互斥；选中倍速/画面比例后同步菜单里的当前值
+  document.querySelectorAll('.opt-row').forEach(row => {
+    row.addEventListener('click', e => {
+      const b = e.target.closest('.opt');
+      if (!b) return;
+      row.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const sheet = row.closest('.p-sheet').dataset.sheet;
+      if (sheet === 'speed') document.querySelector('.pm-item[data-go="speed"] .det').textContent = b.textContent;
+      if (sheet === 'aspect') document.querySelector('.pm-item[data-go="aspect"] .det').textContent = b.textContent;
+      if (sheet === 'subtitle') document.querySelector('.pbtn[data-act="subtitle"]').lastChild.textContent = b.textContent === '关闭' ? '字幕' : '字幕 · ' + b.textContent;
+    });
+  });
+
+  // 点击画面空白处：收起 / 呼出控制层
+  document.getElementById('player').addEventListener('click', e => {
+    if (e.target.closest('button, a, .timeline, .p-menu, .p-sheet')) return;
+    setState(root.dataset.state === 'hidden' ? 'default' : 'hidden');
+  });
+
+  // 遥控器：返回键逐层收起；左右键在进度条上预览拖动（松手提交）
+  document.addEventListener('keydown', e => {
+    const s = root.dataset.state;
+    if (e.key === 'Escape') setState(s === 'default' || s === 'hidden' ? 'hidden' : 'more');
+    if (s === 'default' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const tl = document.querySelector('.timeline');
+      const cur = parseFloat(tl.style.getPropertyValue('--p')) || 32;
+      const next = Math.min(100, Math.max(0, cur + (e.key === 'ArrowRight' ? 2 : -2)));
+      tl.style.setProperty('--p', next + '%');
+      tl.setAttribute('aria-valuenow', String(Math.round(next)));
+      const total = 5460; // 01:31:00
+      const sec = Math.round(total * next / 100);
+      const fmt = v => [Math.floor(v / 3600), Math.floor(v % 3600 / 60), v % 60].map(n => String(n).padStart(2, '0')).join(':');
+      tl.querySelector('.seek-tip').textContent = fmt(sec);
+      tl.querySelector('.times span:first-child').textContent = fmt(sec);
+      tl.querySelector('.times span:last-child').textContent = '-' + fmt(total - sec);
+    }
+  });
+
+  // ── 线路无响应自动换线（演示）：播放页只弹状态窗，开关在 设置 → 播放 ──
+  const sw = document.getElementById('pSwitch');
+  const swIc = document.getElementById('swIc');
+  const swTitle = document.getElementById('swTitle');
+  const swBody = document.getElementById('swBody');
+  const ptSub = document.getElementById('ptSub');
+  const lineChipTxt = document.getElementById('lineChipTxt');
+  const lineBtnTxt = document.getElementById('lineBtnTxt');
+  const SPIN_HTML = '<i class="sw-spin"></i>';
+  const OK_HTML = '<svg class="sw-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  const LINE_PLAN = [
+    { src: '夜航影库', line: '线路一 · 蓝光' },
+    { src: '灯塔点播', line: '线路一 · 蓝光' },
+    { src: '青柚源', line: '线路一 · 极速' }
+  ];
+  let lineIdx = 0, swTimers = [];
+  function applyLine(o) {
+    const label = o.src + ' · ' + o.line;
+    ptSub.textContent = '第 4 集 · ' + label;
+    lineChipTxt.textContent = label;
+    lineBtnTxt.textContent = label;
+    const dd = document.querySelector('.stream-info div dd');
+    if (dd) dd.textContent = label;
+  }
+  function showSwitch(phase, title, body) {
+    sw.dataset.phase = phase;
+    swTitle.textContent = title;
+    swBody.textContent = body;
+    swIc.innerHTML = phase === 'checking' ? SPIN_HTML : OK_HTML;
+    sw.dataset.show = 'true';
+  }
+  function simulateLineDrop() {
+    swTimers.forEach(clearTimeout);
+    swTimers = [];
+    const cur = LINE_PLAN[lineIdx];
+    const next = LINE_PLAN[(lineIdx + 1) % LINE_PLAN.length];
+    showSwitch('checking', cur.src + ' · ' + cur.line + ' 无响应', '正在自动换线…');
+    swTimers.push(setTimeout(() => {
+      showSwitch('checking', cur.src + ' 的线路都没有响应', '正在切换到另一个源：' + next.src + '…');
+    }, 1200));
+    swTimers.push(setTimeout(() => {
+      lineIdx = (lineIdx + 1) % LINE_PLAN.length;
+      applyLine(next);
+      showSwitch('done', '已自动换到 ' + next.src, next.line + ' · 继续播放');
+      swTimers.push(setTimeout(() => { sw.dataset.show = 'false'; }, 2800));
+    }, 2700));
+  }
+  applyLine(LINE_PLAN[lineIdx]);
+</script>
+</body>
+</html>

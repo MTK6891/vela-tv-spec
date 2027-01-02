@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="results">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="results:有结果, empty:无结果">
+<title>搜索 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app page-surface">
+
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="brand" aria-hidden="true">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </span>
+  </header>
+
+  <main class="search-layout">
+    <!-- 左侧：屏幕键盘（字母、数字、空格、删除、清空）+ 语音 + 最近搜索 + 手机扫码 -->
+    <div class="kb-panel">
+      <div class="kb-query">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="q" id="query" aria-live="polite">ysdh<span class="caret" aria-hidden="true"></span></span>
+        <button class="clear" type="button" id="clearInput" aria-label="清空搜索词">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="kb-grid" id="keyboard" role="group" aria-label="屏幕键盘">
+        <div class="kb-row">
+          <button class="key" type="button" data-k="a">A</button>
+          <button class="key" type="button" data-k="b">B</button>
+          <button class="key" type="button" data-k="c">C</button>
+          <button class="key" type="button" data-k="d">D</button>
+          <button class="key" type="button" data-k="e">E</button>
+          <button class="key" type="button" data-k="f">F</button>
+          <button class="key" type="button" data-k="g">G</button>
+        </div>
+        <div class="kb-row">
+          <button class="key" type="button" data-k="h">H</button>
+          <button class="key" type="button" data-k="i">I</button>
+          <button class="key" type="button" data-k="j">J</button>
+          <button class="key" type="button" data-k="k">K</button>
+          <button class="key" type="button" data-k="l">L</button>
+          <button class="key" type="button" data-k="m">M</button>
+          <button class="key" type="button" data-k="n">N</button>
+        </div>
+        <div class="kb-row">
+          <button class="key" type="button" data-k="o">O</button>
+          <button class="key" type="button" data-k="p">P</button>
+          <button class="key" type="button" data-k="q">Q</button>
+          <button class="key" type="button" data-k="r">R</button>
+          <button class="key" type="button" data-k="s">S</button>
+          <button class="key" type="button" data-k="t">T</button>
+          <button class="key" type="button" data-k="u">U</button>
+        </div>
+        <div class="kb-row">
+          <button class="key" type="button" data-k="v">V</button>
+          <button class="key" type="button" data-k="w">W</button>
+          <button class="key" type="button" data-k="x">X</button>
+          <button class="key" type="button" data-k="y">Y</button>
+          <button class="key" type="button" data-k="z">Z</button>
+          <button class="key wide mode" type="button" data-act="back" aria-label="删除">⌫ 删除</button>
+        </div>
+        <div class="kb-row kb-digits">
+          <button class="key" type="button" data-k="1">1</button>
+          <button class="key" type="button" data-k="2">2</button>
+          <button class="key" type="button" data-k="3">3</button>
+          <button class="key" type="button" data-k="4">4</button>
+          <button class="key" type="button" data-k="5">5</button>
+          <button class="key" type="button" data-k="6">6</button>
+          <button class="key" type="button" data-k="7">7</button>
+          <button class="key" type="button" data-k="8">8</button>
+          <button class="key" type="button" data-k="9">9</button>
+          <button class="key" type="button" data-k="0">0</button>
+        </div>
+        <div class="kb-row" style="grid-template-columns:repeat(7,1fr)">
+          <button class="key mode" type="button" data-act="clear">清空</button>
+          <button class="key wide mode" type="button" data-k=" ">空格</button>
+          <button class="key wide go" type="button" data-act="search">搜索</button>
+          <button class="key wide mode" type="button" data-act="voice">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            语音
+          </button>
+        </div>
+      </div>
+
+      <div class="kb-inputs">
+        <button class="kb-input" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01"/><path d="M11 10h.01"/><path d="M15 10h.01"/><path d="M7 14h10"/></svg>
+          字母键盘
+        </button>
+        <button class="kb-input" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg>
+          拼音首字母
+        </button>
+      </div>
+
+      <div>
+        <div class="group-label" style="margin:2px 0 8px">最近搜索</div>
+        <div class="recent-words">
+          <button type="button" data-word="ysdh" title="拼音首字母：远山灯火">YSDH</button>
+          <button type="button" data-word="shan">山</button>
+          <button type="button" data-word="wushan">雾山</button>
+          <button type="button" data-word="qunshan">群山</button>
+          <button type="button" data-word="yuanshan">远山</button>
+        </div>
+      </div>
+
+      <!-- 手机扫码输入：TV 显示二维码，手机在同一局域网打开地址输入关键词后发给 TV -->
+      <div class="scan-card">
+        <div class="qr" aria-hidden="true">
+          <svg viewBox="0 0 29 29" shape-rendering="crispEdges">
+            <rect width="29" height="29" fill="#fff"/>
+            <g fill="#111113">
+              <rect x="1" y="1" width="7" height="7"/><rect x="2" y="2" width="5" height="5" fill="#fff"/><rect x="3" y="3" width="3" height="3"/>
+              <rect x="21" y="1" width="7" height="7"/><rect x="22" y="2" width="5" height="5" fill="#fff"/><rect x="23" y="3" width="3" height="3"/>
+              <rect x="1" y="21" width="7" height="7"/><rect x="2" y="22" width="5" height="5" fill="#fff"/><rect x="3" y="23" width="3" height="3"/>
+              <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/>
+              <rect x="9" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="16" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/>
+              <rect x="10" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/>
+              <rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/>
+              <rect x="10" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/>
+              <rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/>
+              <rect x="10" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="18" y="7" width="1" height="1"/>
+              <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/>
+              <rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/>
+              <rect x="1" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/>
+              <rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/>
+              <rect x="1" y="13" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/>
+              <rect x="9" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/>
+              <rect x="1" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/>
+              <rect x="3" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/>
+              <rect x="1" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/>
+              <rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/>
+              <rect x="11" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/>
+              <rect x="10" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/>
+              <rect x="9" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/>
+              <rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/>
+              <rect x="9" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/>
+              <rect x="10" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/>
+              <rect x="9" y="25" width="1" height="1"/><rect x="11" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/>
+              <rect x="10" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/>
+              <rect x="9" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/>
+              <rect x="21" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/>
+              <rect x="22" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/>
+              <rect x="21" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="25" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+              <rect x="22" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/>
+              <rect x="21" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="25" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/>
+              <rect x="22" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/>
+              <rect x="21" y="15" width="1" height="1"/><rect x="23" y="15" width="1" height="1"/><rect x="25" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/>
+              <rect x="22" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/>
+              <rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/>
+              <rect x="21" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="25" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/>
+              <rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/>
+              <rect x="21" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="27" y="21" width="1" height="1"/>
+              <rect x="22" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/>
+              <rect x="21" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/>
+              <rect x="22" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/>
+              <rect x="21" y="25" width="1" height="1"/><rect x="23" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+              <rect x="22" y="26" width="1" height="1"/><rect x="24" y="26" width="1" height="1"/><rect x="26" y="26" width="1" height="1"/>
+              <rect x="21" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="scan-txt">
+          <strong>用手机输入</strong>
+          <span>同一 Wi-Fi 下扫码或打开<br><code>http://192.168.1.20:8080</code></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：结果按来源分组，每组显示标题与数量 -->
+    <section class="search-results" aria-live="polite">
+      <div class="result-head">
+        <h2>搜索结果</h2>
+        <span class="sum" id="summary">3 个来源 · 共 6 条</span>
+      </div>
+
+      <div class="source-group" data-group>
+        <div class="source-group-head">
+          <span class="sg-name">夜航影库</span>
+          <span class="sg-count">2</span>
+          <span class="sg-state">已返回 · 0.8 秒</span>
+        </div>
+        <div class="result-list">
+          <a class="result-row" href="detail.html" data-k="shan wushan laixin 雾山来信" data-py="wushan laixin" data-ini="wslx">
+            <span class="thumb"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"></span>
+            <span class="rt"><strong>雾山来信</strong><small>剧集 · 2026 · 更新至 6 集 · 剧情 · 家庭</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+          <a class="result-row" href="detail.html" data-k="shan yuanshan denghuo 远山灯火" data-py="yuanshan denghuo" data-ini="ysdh">
+            <span class="thumb"><img src="assets/ai-photo-scenery-02.jpg" alt="远山灯火" style="object-position:40% 50%"></span>
+            <span class="rt"><strong>远山灯火</strong><small>电影 · 2025 · 1 小时 52 分 · 剧情</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="source-group" data-group>
+        <div class="source-group-head">
+          <span class="sg-name">灯塔点播</span>
+          <span class="sg-count">2</span>
+          <span class="sg-state">已返回 · 1.4 秒</span>
+        </div>
+        <div class="result-list">
+          <a class="result-row" href="detail.html" data-k="shan qunshan huixiang 群山回响" data-py="qunshan huixiang" data-ini="qshx">
+            <span class="thumb"><img src="assets/ai-photo-scenery-01.jpg" alt="群山回响" style="object-position:72% 42%"></span>
+            <span class="rt"><strong>群山回响</strong><small>电影 · 2025 · 1 小时 44 分 · 剧情</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+          <a class="result-row" href="detail.html" data-k="shan shangu qiutian 山谷里的秋天" data-py="shangu lide qiutian" data-ini="sgldqt">
+            <span class="thumb"><img src="assets/ai-photo-scenery-04.jpg" alt="山谷里的秋天" style="object-position:40% 50%"></span>
+            <span class="rt"><strong>山谷里的秋天</strong><small>电影 · 2024 · 1 小时 38 分 · 剧情</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="source-group" data-group>
+        <div class="source-group-head">
+          <span class="sg-name">青柚源</span>
+          <span class="sg-count">2</span>
+          <span class="sg-state">已返回 · 2.1 秒</span>
+        </div>
+        <div class="result-list">
+          <a class="result-row" href="detail.html" data-k="shan wushan laixin 雾山来信" data-py="wushan laixin" data-ini="wslx">
+            <span class="thumb"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"></span>
+            <span class="rt"><strong>雾山来信</strong><small>剧集 · 2026 · 更新至 6 集 · 线路二</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+          <a class="result-row" href="detail.html" data-k="shan yuanshan denghuo 远山灯火" data-py="yuanshan denghuo" data-ini="ysdh">
+            <span class="thumb"><img src="assets/ai-photo-scenery-02.jpg" alt="远山灯火" style="object-position:44% 50%"></span>
+            <span class="rt"><strong>远山灯火</strong><small>电影 · 2025 · 1 小时 52 分 · 剧情</small></span>
+            <svg class="go-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 无结果提示：清楚说明没找到，并给可做的下一步 -->
+      <div class="no-result" data-empty hidden>
+        <div class="nr-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/><path d="M8.5 11h5"/></svg>
+        </div>
+        <h3>没有找到匹配的内容</h3>
+        <p>换个关键词试试，也可以输入拼音首字母（如 YSDH 搜远山灯火），或用手机扫码输入中文。只搜索已启用的源，没搜到的内容不会显示。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // ── 顶部胶囊滑块 ──
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+
+  // ── 搜索演示：片名 / 全拼 / 拼音首字母即时过滤（如 YSDH → 远山灯火；真实实现走各源搜索接口） ──
+  const qEl = document.getElementById('query');
+  const summary = document.getElementById('summary');
+  const groups = [...document.querySelectorAll('[data-group]')];
+  const emptyBox = document.querySelector('[data-empty]');
+  let query = 'ysdh';
+
+  function render() {
+    qEl.innerHTML = (query || '<span class="placeholder">输入片名、拼音或首字母</span>') + '<span class="caret" aria-hidden="true"></span>';
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let total = 0, src = 0;
+    groups.forEach(g => {
+      const rows = [...g.querySelectorAll('.result-row')];
+      let shown = 0;
+      rows.forEach(r => {
+        // 片名 / 全拼 / 拼音首字母都能命中：如「远山灯火」→ yuanshan denghuo、ysdh
+        const hay = [r.dataset.k, r.dataset.py, r.dataset.ini].join(' ').toLowerCase();
+        const ok = words.length === 0 || words.every(w => hay.includes(w));
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      const cnt = g.querySelector('.sg-count');
+      if (words.length === 0) { cnt.textContent = rows.length; g.hidden = false; src++; total += rows.length; }
+      else {
+        cnt.textContent = shown;
+        g.hidden = shown === 0;
+        if (shown) { src++; total += shown; }
+      }
+    });
+    summary.textContent = total ? src + ' 个来源 · 共 ' + total + ' 条' : '没有匹配';
+    emptyBox.hidden = total !== 0;
+  }
+
+  document.getElementById('keyboard').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.k !== undefined) {
+      if (query.length < 32) query += b.dataset.k;
+    } else {
+      const act = b.dataset.act;
+      if (act === 'back') query = query.slice(0, -1);
+      if (act === 'clear') query = '';
+      if (act === 'search') { /* 已有结果，按下即刷新（真实实现触发查询） */ }
+    }
+    render();
+  });
+
+  document.getElementById('clearInput').addEventListener('click', () => { query = ''; render(); });
+
+  // 输入方式切换：字母键盘 / 拼音首字母两种都能即时过滤，首字母模式用 YSDH 这类缩写
+  document.querySelectorAll('.kb-inputs .kb-input').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.kb-inputs .kb-input').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  document.querySelectorAll('.recent-words button').forEach(b => b.addEventListener('click', () => { query = b.dataset.word; render(); }));
+
+  // 键盘输入（调试用，接真实键盘时）
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Backspace') { query = query.slice(0, -1); render(); }
+    else if (e.key.length === 1 && /[a-zA-Z0-9 ]/.test(e.key)) { if (query.length < 32) query += e.key.toLowerCase(); render(); }
+  });
+
+  // 用 URL ?state=empty 预览无结果态
+  if (new URLSearchParams(location.search).get('state') === 'empty') { query = 'zzzz'; }
+  render();
+</script>
+</body>
+</html>

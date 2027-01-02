@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="recent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="recent:最近观看, favorites:收藏, continue:继续观看">
+<title>历史 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* 本屏：分段切换 */
+  .hist-seg { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-full); background: rgb(255 255 255 / 0.08); }
+  .hist-seg button { min-height: 44px; padding: 0 clamp(16px, 1.3vw, 22px); border-radius: var(--r-full); font-size: var(--text-sm); font-weight: 650; color: rgb(255 255 255 / 0.74); white-space: nowrap; transition: background-color var(--dur-focus) var(--ease-out), color var(--dur-focus) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+  .hist-seg button:hover { color: #fff; }
+  .hist-seg button[aria-pressed="true"],
+  html[data-state="recent"] .hist-seg button[data-panel-btn="recent"],
+  html[data-state="favorites"] .hist-seg button[data-panel-btn="favorites"],
+  html[data-state="continue"] .hist-seg button[data-panel-btn="continue"] { background: #fff; color: var(--text-on-light); }
+  .hist-seg button:focus-visible { outline: none; background: var(--accent); color: var(--accent-ink); transform: scale(var(--focus-btn)); }
+  .hist-seg button[aria-pressed="true"]:focus-visible { background: #fff; color: var(--text-on-light); }
+  .hist-panel { display: none; padding: clamp(14px, 1.3vw, 22px) var(--side) 0; }
+  html[data-state="recent"] .hist-panel[data-panel="recent"],
+  html[data-state="favorites"] .hist-panel[data-panel="favorites"],
+  html[data-state="continue"] .hist-panel[data-panel="continue"] { display: block; }
+  .hist-panel .wall { margin-top: 4px; }
+  .hist-panel .cw-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+  .hist-panel .cw-rail .cw-card { width: 100%; height: auto; aspect-ratio: 160 / 114; flex: none; }
+  .hist-panel .cw-rail .cw-title { bottom: 34px; }
+  .hist-panel .cw-rail .cw-sub { bottom: 10px; }
+  .hist-sub { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: var(--text-sm); color: var(--text-2); }
+  .hist-empty { display: none; }
+</style>
+</head>
+<body>
+<div class="app page-surface">
+
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="brand" aria-hidden="true">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </span>
+  </header>
+
+  <main>
+    <div class="subhead">
+      <h1>历史</h1>
+      <div class="hist-seg" role="group" aria-label="历史分类">
+        <button type="button" aria-pressed="true" data-panel-btn="recent">最近观看</button>
+        <button type="button" aria-pressed="false" data-panel-btn="favorites">收藏</button>
+        <button type="button" aria-pressed="false" data-panel-btn="continue">继续观看</button>
+      </div>
+      <span class="count">只保存在本机 · 不登录，不上报</span>
+    </div>
+
+    <!-- 最近观看：竖版海报墙 -->
+    <section class="hist-panel" data-panel="recent" aria-label="最近观看">
+      <div class="hist-sub">按观看时间从近到远 · 共 9 部</div>
+      <div class="wall">
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="长夜将明" style="object-position:56% 50%"></span>
+          <span class="pc-title">长夜将明</span>
+          <span class="pc-sub">今天 · 看到第 4 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"></span>
+          <span class="pc-title">雾山来信</span>
+          <span class="pc-sub">今天 · 看到第 4 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="沙丘之上" style="object-position:50% 42%"></span>
+          <span class="pc-title">沙丘之上</span>
+          <span class="pc-sub">昨天 · 看到 48 分钟</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="静水之下" style="object-position:50% 55%"></span>
+          <span class="pc-title">静水之下</span>
+          <span class="pc-sub">昨天 · 看到 1 小时 02 分</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="庭院深深" style="object-position:64% 50%"></span>
+          <span class="pc-title">庭院深深</span>
+          <span class="pc-sub">12 月 30 日 · 看到第 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="林间四季" style="object-position:58% 50%"></span>
+          <span class="pc-title">林间四季</span>
+          <span class="pc-sub">12 月 30 日 · 看到第 2 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="碧海追踪" style="object-position:70% 50%"></span>
+          <span class="pc-title">碧海追踪</span>
+          <span class="pc-sub">12 月 29 日 · 看到第 1 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="山谷里的秋天" style="object-position:40% 50%"></span>
+          <span class="pc-title">山谷里的秋天</span>
+          <span class="pc-sub">12 月 28 日 · 看完</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="潮汐线" style="object-position:66% 50%"></span>
+          <span class="pc-title">潮汐线</span>
+          <span class="pc-sub">12 月 27 日 · 看完</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 收藏：竖版海报墙 -->
+    <section class="hist-panel" data-panel="favorites" aria-label="收藏">
+      <div class="hist-sub">按收藏时间从近到远 · 共 6 部 · 再按一次取消收藏</div>
+      <div class="wall">
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">雾山来信</span>
+          <span class="pc-sub">剧集 · 更新至 6 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="林间四季" style="object-position:58% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">林间四季</span>
+          <span class="pc-sub">纪录片 · 全 8 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="碧海追踪" style="object-position:70% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">碧海追踪</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="长夜将明" style="object-position:56% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">长夜将明</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="沙丘之上" style="object-position:50% 42%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">沙丘之上</span>
+          <span class="pc-sub">电影 · 2026</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="静水之下" style="object-position:50% 55%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">静水之下</span>
+          <span class="pc-sub">电影 · 2025</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 继续观看：横卡带进度条 -->
+    <section class="hist-panel" data-panel="continue" aria-label="继续观看">
+      <div class="hist-sub">还有没看完的 · 共 5 部 · 点一下接着播</div>
+      <div class="cw-rail">
+        <a class="cw-card" href="player.html" style="--p:46%">
+          <img src="assets/ai-photo-scenery-01.jpg" alt="晨雾中的山和小村庄" style="object-position:50% 42%">
+          <span class="cw-title">雾山来信</span>
+          <span class="cw-sub">第 4 集 · 还剩 23 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:28%">
+          <img src="assets/ai-photo-scenery-08.jpg" alt="平静湖面上的木船和倒影" style="object-position:50% 52%">
+          <span class="cw-title">静水之下</span>
+          <span class="cw-sub">还剩 1 小时 26 分</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:63%">
+          <img src="assets/ai-photo-scenery-04.jpg" alt="秋天的林间小路" style="object-position:50% 58%">
+          <span class="cw-title">林间四季</span>
+          <span class="cw-sub">第 2 集 · 还剩 18 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:18%">
+          <img src="assets/ai-photo-scenery-03.jpg" alt="航拍碧绿海滩" style="object-position:72% 50%">
+          <span class="cw-title">碧海追踪</span>
+          <span class="cw-sub">第 1 集 · 还剩 41 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:77%">
+          <img src="assets/ai-photo-scenery-02.jpg" alt="蓝调时刻的城市天际线" style="object-position:58% 50%">
+          <span class="cw-title">长夜将明</span>
+          <span class="cw-sub">第 4 集 · 还剩 9 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+
+  // 分段切换：最近观看 / 收藏 / 继续观看
+  const root = document.documentElement;
+  const btns = [...document.querySelectorAll('[data-panel-btn]')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    root.dataset.state = b.dataset.panelBtn;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

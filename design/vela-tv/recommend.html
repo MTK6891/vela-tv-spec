@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="default:全部推荐, movie:电影, action:动作+科幻·多选与细分, none:无结果">
+<title>推荐 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* ── 推荐二级页：顶部内容类型标签 + 左侧豆瓣词表筛选 + 右侧推荐海报墙 ── */
+  .rec-page { display: flex; flex-direction: column; min-height: 100vh; }
+  .rec-top { padding: clamp(10px, 1vw, 16px) var(--side) 0; }
+  .rec-type { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-full); background: var(--glass-fill); box-shadow: var(--hairline); }
+  .rec-type button { min-height: clamp(44px, 2.7vw, 48px); padding: 0 clamp(16px, 1.3vw, 22px); border-radius: var(--r-full); font-size: var(--text-sm); font-weight: 650; color: rgb(255 255 255 / 0.74); white-space: nowrap; transition: background-color var(--dur-focus) var(--ease-out), color var(--dur-focus) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+  .rec-type button:hover { color: #fff; }
+  .rec-type button:active { transform: scale(0.97); }
+  .rec-type button[aria-selected="true"] { background: #fff; color: var(--text-on-light); }
+  .rec-type button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; transform: scale(var(--focus-btn)); }
+
+  /* 左侧筛选面板：整页一起滚动（面板比一屏高，不做 sticky，避免底部筛选项够不到） */
+  .rec-layout { display: grid; grid-template-columns: clamp(300px, 19vw, 370px) minmax(0, 1fr); gap: clamp(22px, 2vw, 40px); padding: clamp(12px, 1.1vw, 18px) var(--side) clamp(24px, 2vw, 40px); align-items: start; }
+  .rec-filters { display: grid; gap: clamp(12px, 0.95vw, 16px); align-content: start; }
+  .fgroup { display: grid; gap: 8px; }
+  .fgroup[data-active="false"] { display: none !important; }
+  .fhead { display: flex; align-items: baseline; gap: 8px; padding: 0 4px; }
+  .fhead .group-label { margin: 0; }
+  .fhint { font-size: var(--text-xs); font-weight: 500; color: var(--text-3); letter-spacing: 0.02em; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchip { min-height: 44px; padding: 0 14px; border-radius: var(--r-full); background: var(--row-fill); font-size: var(--text-sm); font-weight: 600; color: rgb(255 255 255 / 0.8); white-space: nowrap; transition: background-color var(--dur-focus) var(--ease-out), color var(--dur-focus) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+  .fchip:hover { background: #4a4c4f; color: #fff; }
+  .fchip:active { transform: scale(var(--press)); }
+  .fchip[aria-pressed="true"] { background: #fff; color: var(--text-on-light); }
+  .fchip:focus-visible { outline: none; background: var(--row-focused); color: var(--text-on-light); transform: scale(var(--focus-btn)); box-shadow: 0 0 0 2px #fff; }
+  .fchip[aria-pressed="true"]:focus-visible { background: #fff; }
+  .fchip.reset { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2); color: rgb(255 255 255 / 0.76); }
+  .fchip.reset:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+  .reset-row { display: flex; align-items: center; gap: 12px; padding-top: 2px; }
+  .reset-count { font-size: var(--text-xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .rec-results { min-width: 0; }
+  .rec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .rec-head h1 { font-size: var(--text-2xl); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+  .rec-head .sub { font-size: var(--text-sm); color: var(--text-2); }
+  .rec-head .sub b { color: #fff; font-weight: 650; }
+  .rec-src-note { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; min-height: 34px; padding: 0 12px; border-radius: var(--r-full); background: rgb(255 255 255 / 0.07); font-size: var(--text-xs); color: rgb(255 255 255 / 0.8); }
+  .rec-src-note i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .rec-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.2vw, 20px) var(--gap); }
+  .rec-wall .poster-card { width: auto; }
+  .rec-wall .poster-card[hidden] { display: none; }
+  @media (max-width: 1500px) { .rec-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .rec-layout { grid-template-columns: 1fr; } .rec-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .rec-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .rec-empty { display: none; padding: clamp(28px, 2.6vw, 48px) 24px; text-align: center; border-radius: var(--r-panel); background: rgb(255 255 255 / 0.05); box-shadow: var(--hairline); }
+  .rec-empty h3 { font-size: var(--text-xl); font-weight: 700; }
+  .rec-empty p { margin-top: 6px; font-size: var(--text-md); color: var(--text-2); }
+  .rec-empty .btn { margin-top: 14px; }
+  html[data-state="none"] .rec-empty { display: block; }
+  html[data-state="none"] .rec-wall { display: none; }
+  .rec-src-note .fail { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="app page-surface rec-page">
+
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="brand" aria-hidden="true">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </span>
+  </header>
+
+  <div class="rec-top">
+    <div class="rec-type" role="tablist" aria-label="内容类型">
+      <button type="button" role="tab" aria-selected="true" data-type="all">全部</button>
+      <button type="button" role="tab" aria-selected="false" data-type="drama">剧集</button>
+      <button type="button" role="tab" aria-selected="false" data-type="movie">电影</button>
+      <button type="button" role="tab" aria-selected="false" data-type="variety">综艺</button>
+      <button type="button" role="tab" aria-selected="false" data-type="anime">动漫</button>
+      <button type="button" role="tab" aria-selected="false" data-type="documentary">纪录片</button>
+      <button type="button" role="tab" aria-selected="false" data-type="kids">少儿</button>
+      <button type="button" role="tab" aria-selected="false" data-type="short">短剧</button>
+    </div>
+  </div>
+
+  <div class="rec-layout">
+    <!-- 左侧：按豆瓣实测词表组织的筛选（排序 / 类型 / 类型细分 / 地区 / 年份 / 语言 / 影片形式 / 标签），跨组 AND -->
+    <aside class="rec-filters" aria-label="筛选条件">
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">排序</h2></div>
+        <div class="fchips" data-filter="sort" role="group" aria-label="排序">
+          <button class="fchip" type="button" aria-pressed="true" data-value="T">综合排序</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="U">近期热度</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="R">首映时间</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="S">高分优先</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">类型</h2><span class="fhint">可多选</span></div>
+        <div class="fchips" data-filter="genre" role="group" aria-label="类型">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="comedy">喜剧</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="romance">爱情</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="action">动作</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="scifi">科幻</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="animation">动画</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="mystery">悬疑</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="crime">犯罪</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="thriller">惊悚</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="adventure">冒险</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="music">音乐</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="history">历史</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="fantasy">奇幻</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="horror">恐怖</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="war">战争</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="biography">传记</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="musical">歌舞</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="wuxia">武侠</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="disaster">灾难</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="western">西部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="documentary">纪录片</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="shortfilm">短片</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="plot">剧情</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="costume">古装</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="family">家庭</button>
+        </div>
+      </div>
+
+      <!-- 类型二级细分：只在选了有细分的类型（动作/爱情/恐怖/科幻）时出现，按钮由脚本生成 -->
+      <div class="fgroup" id="subGroup" data-active="false">
+        <div class="fhead"><h2 class="group-label">类型细分</h2><span class="fhint">豆瓣关键词 · 可多选</span></div>
+        <div class="fchips" id="subChips" data-filter="sub" role="group" aria-label="类型细分"></div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">地区</h2><span class="fhint">可多选</span></div>
+        <div class="fchips" data-filter="region" role="group" aria-label="地区">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="huayu">华语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="oumei">欧美</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="kr">韩国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="jp">日本</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="cn">中国大陆</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="us">美国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="hk">中国香港</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="tw">中国台湾</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="uk">英国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="fr">法国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="de">德国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="it">意大利</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="es">西班牙</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="in">印度</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="th">泰国</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ru">俄罗斯</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ca">加拿大</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="au">澳大利亚</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ie">爱尔兰</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="se">瑞典</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="br">巴西</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="dk">丹麦</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">年份</h2><span class="fhint">可多选</span></div>
+        <div class="fchips" data-filter="year" role="group" aria-label="年份">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2026">2026</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2025">2025</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2024">2024</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2023">2023</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2022">2022</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2021">2021</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2020s">2020年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2010s">2010年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="2000s">2000年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="90s">90年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="80s">80年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="70s">70年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="60s">60年代</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="earlier">更早</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">语言</h2><span class="fhint">豆瓣标签 · 可多选</span></div>
+        <div class="fchips" data-filter="lang" role="group" aria-label="语言">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="en">英语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="yue">粤语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="nan">闽南语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ja">日语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ko">韩语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="fr">法语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="de">德语</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ru">俄语</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">影片形式</h2><span class="fhint">部分为标签 · 可多选</span></div>
+        <div class="fchips" data-filter="form" role="group" aria-label="影片形式">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="net">网络电影</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="animfilm">动画电影</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="docfilm">纪录片</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="shortfilm">微电影</button>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <div class="fhead"><h2 class="group-label">标签</h2><span class="fhint">豆瓣标签 · 可多选</span></div>
+        <div class="fchips" data-filter="tag" role="group" aria-label="标签">
+          <button class="fchip" type="button" aria-pressed="true" data-value="all">全部</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="classic">经典老片</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="brainy">烧脑</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="healing">治愈</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="warm">温情</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="revenge">复仇</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="truth">真实事件改编</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="novel">小说改编</button>
+          <button class="fchip" type="button" aria-pressed="false" data-value="ai">人工智能</button>
+        </div>
+      </div>
+
+      <div class="reset-row">
+        <button class="fchip reset" type="button" id="resetFilters">清除筛选</button>
+        <span class="reset-count" id="activeCount">未加筛选</span>
+      </div>
+    </aside>
+
+    <!-- 右侧：豆瓣推荐结果（演示数据），按片名匹配到已启用点播源才显示为可播卡片 -->
+    <section class="rec-results" aria-live="polite">
+      <div class="rec-head">
+        <h1>推荐</h1>
+        <span class="sub" id="recSummary">共 <b>30</b> 部 · 豆瓣推荐 · 综合排序</span>
+      </div>
+      <div class="rec-src-note">
+        <i aria-hidden="true"></i>
+        <span id="recNote">已匹配到你的点播源 · 可直接播放</span>
+      </div>
+
+      <div class="rec-wall" id="recWall">
+        <!-- 每张卡带 data-* 供筛选：type / genre / sub / region / year / lang / form / tags / rating / hot / rank -->
+        <a class="poster-card" href="detail.html" data-rank="1" data-type="drama" data-genre="costume family wuxia plot" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="" data-tags="novel warm" data-rating="8.4" data-hot="92">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="庭院深深" style="object-position:64% 50%"><span class="pc-badge">古装</span></span>
+          <span class="pc-title">庭院深深</span>
+          <span class="pc-sub">剧集 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="2" data-type="drama" data-genre="romance mystery plot" data-sub="urban" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="" data-tags="healing warm" data-rating="8.7" data-hot="88">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"><span class="pc-badge">悬疑</span></span>
+          <span class="pc-title">雾山来信</span>
+          <span class="pc-sub">剧集 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="3" data-type="drama" data-genre="mystery crime plot" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="" data-tags="brainy" data-rating="9.0" data-hot="95">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="长夜将明" style="object-position:56% 50%"><span class="pc-badge">悬疑</span></span>
+          <span class="pc-title">长夜将明</span>
+          <span class="pc-sub">剧集 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="4" data-type="drama" data-genre="action adventure crime" data-sub="cop" data-region="cn huayu" data-year="2025" data-lang="zh" data-form="" data-tags="revenge" data-rating="8.1" data-hot="80">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="碧海追踪" style="object-position:70% 50%"><span class="pc-badge">动作</span></span>
+          <span class="pc-title">碧海追踪</span>
+          <span class="pc-sub">剧集 · 2025 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="5" data-type="documentary" data-genre="documentary" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="docfilm" data-tags="healing" data-rating="9.2" data-hot="70">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="林间四季" style="object-position:58% 50%"><span class="pc-badge">纪录片</span></span>
+          <span class="pc-title">林间四季</span>
+          <span class="pc-sub">纪录片 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="6" data-type="movie" data-genre="scifi adventure disaster" data-sub="apocalypse" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="net" data-tags="novel brainy" data-rating="8.3" data-hot="91">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="沙丘之上" style="object-position:50% 42%"><span class="pc-badge">科幻</span></span>
+          <span class="pc-title">沙丘之上</span>
+          <span class="pc-sub">电影 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="7" data-type="movie" data-genre="mystery crime thriller plot" data-sub="" data-region="hk huayu" data-year="2025" data-lang="yue" data-form="" data-tags="brainy revenge" data-rating="8.5" data-hot="78">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="静水之下" style="object-position:50% 55%"><span class="pc-badge">悬疑</span></span>
+          <span class="pc-title">静水之下</span>
+          <span class="pc-sub">电影 · 2025 · 中国香港</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="8" data-type="movie" data-genre="plot history war" data-sub="" data-region="cn huayu" data-year="2025" data-lang="zh" data-form="" data-tags="truth warm" data-rating="8.6" data-hot="66">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="远山灯火" style="object-position:40% 50%"><span class="pc-badge">剧情</span></span>
+          <span class="pc-title">远山灯火</span>
+          <span class="pc-sub">电影 · 2025 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="9" data-type="variety" data-genre="music" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="" data-tags="healing warm" data-rating="8.2" data-hot="84">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="山谷里的秋天" style="object-position:72% 42%"><span class="pc-badge">音乐</span></span>
+          <span class="pc-title">山谷里的秋天</span>
+          <span class="pc-sub">综艺 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="10" data-type="anime" data-genre="animation scifi adventure disaster" data-sub="" data-region="jp" data-year="2026" data-lang="ja" data-form="" data-tags="healing ai" data-rating="8.8" data-hot="89">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="潮汐线" style="object-position:66% 50%"><span class="pc-badge">动画</span></span>
+          <span class="pc-title">潮汐线</span>
+          <span class="pc-sub">动漫 · 2026 · 日本</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="11" data-type="drama" data-genre="plot history war" data-sub="" data-region="de oumei" data-year="2025" data-lang="de" data-form="" data-tags="truth novel" data-rating="8.9" data-hot="86">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="群山回响" style="object-position:50% 50%"><span class="pc-badge">历史</span></span>
+          <span class="pc-title">群山回响</span>
+          <span class="pc-sub">剧集 · 2025 · 德国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="12" data-type="drama" data-genre="fantasy family plot" data-sub="" data-region="cn huayu" data-year="2024" data-lang="zh" data-form="" data-tags="novel warm" data-rating="8.0" data-hot="72">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="山海之间" style="object-position:62% 50%"><span class="pc-badge">奇幻</span></span>
+          <span class="pc-title">山海之间</span>
+          <span class="pc-sub">剧集 · 2024 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="13" data-type="movie" data-genre="biography history adventure" data-sub="" data-region="us uk fr oumei" data-year="2024" data-lang="en" data-form="" data-tags="truth" data-rating="8.7" data-hot="68">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="夜航西飞" style="object-position:50% 50%"><span class="pc-badge">传记</span></span>
+          <span class="pc-title">夜航西飞</span>
+          <span class="pc-sub">电影 · 2024 · 美国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="14" data-type="kids" data-genre="animation family adventure" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="" data-tags="healing" data-rating="8.5" data-hot="75">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="小森林" style="object-position:30% 50%"><span class="pc-badge">动画</span></span>
+          <span class="pc-title">小森林</span>
+          <span class="pc-sub">少儿 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="15" data-type="short" data-genre="shortfilm plot mystery" data-sub="" data-region="cn huayu" data-year="2026" data-lang="zh" data-form="shortfilm" data-tags="brainy" data-rating="7.9" data-hot="60">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="十分钟落日" style="object-position:40% 50%"><span class="pc-badge">短片</span></span>
+          <span class="pc-title">十分钟落日</span>
+          <span class="pc-sub">短剧 · 2026 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="16" data-type="anime" data-genre="animation scifi adventure" data-sub="space" data-region="cn huayu" data-year="2025" data-lang="zh" data-form="" data-tags="healing novel" data-rating="8.4" data-hot="82">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="星河漫游" style="object-position:30% 40%"><span class="pc-badge">动画</span></span>
+          <span class="pc-title">星河漫游</span>
+          <span class="pc-sub">动漫 · 2025 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="17" data-type="documentary" data-genre="documentary adventure" data-sub="" data-region="ru se dk oumei" data-year="2024" data-lang="ru" data-form="docfilm" data-tags="" data-rating="9.1" data-hot="64">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="北境雪线" style="object-position:70% 50%"><span class="pc-badge">纪录片</span></span>
+          <span class="pc-title">北境雪线</span>
+          <span class="pc-sub">纪录片 · 2024 · 俄罗斯</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="18" data-type="variety" data-genre="comedy family" data-sub="" data-region="cn huayu" data-year="2025" data-lang="zh" data-form="" data-tags="healing warm" data-rating="7.8" data-hot="71">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="厨房里的夏天" style="object-position:40% 50%"><span class="pc-badge">喜剧</span></span>
+          <span class="pc-title">厨房里的夏天</span>
+          <span class="pc-sub">综艺 · 2025 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="19" data-type="movie" data-genre="wuxia action costume" data-sub="wuxia" data-region="cn hk huayu" data-year="2024" data-lang="yue" data-form="net" data-tags="revenge" data-rating="8.0" data-hot="79">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="剑影孤城" style="object-position:30% 50%"><span class="pc-badge">武侠</span></span>
+          <span class="pc-title">剑影孤城</span>
+          <span class="pc-sub">电影 · 2024 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="20" data-type="movie" data-genre="scifi thriller crime" data-sub="cyberpunk" data-region="jp" data-year="2023" data-lang="ja" data-form="" data-tags="ai brainy" data-rating="8.6" data-hot="87">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="霓虹尽头" style="object-position:70% 50%"><span class="pc-badge">科幻</span></span>
+          <span class="pc-title">霓虹尽头</span>
+          <span class="pc-sub">电影 · 2023 · 日本</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="21" data-type="movie" data-genre="plot family history" data-sub="" data-region="fr it es oumei" data-year="1994" data-lang="fr" data-form="" data-tags="novel warm" data-rating="9.0" data-hot="52">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="南方旧事" style="object-position:30% 50%"><span class="pc-badge">剧情</span></span>
+          <span class="pc-title">南方旧事</span>
+          <span class="pc-sub">电影 · 1994 · 法国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="22" data-type="drama" data-genre="romance costume fantasy musical" data-sub="costume" data-region="cn huayu" data-year="2021" data-lang="zh" data-form="" data-tags="novel revenge" data-rating="8.3" data-hot="74">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="长歌入梦" style="object-position:60% 60%"><span class="pc-badge">爱情</span></span>
+          <span class="pc-title">长歌入梦</span>
+          <span class="pc-sub">剧集 · 2021 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="23" data-type="movie" data-genre="animation fantasy family comedy" data-sub="" data-region="fr oumei" data-year="2012" data-lang="fr" data-form="animfilm" data-tags="healing warm" data-rating="8.8" data-hot="73">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="云上邮局" style="object-position:20% 50%"><span class="pc-badge">动画</span></span>
+          <span class="pc-title">云上邮局</span>
+          <span class="pc-sub">电影 · 2012 · 法国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="24" data-type="movie" data-genre="romance plot comedy" data-sub="youth" data-region="tw huayu" data-year="2003" data-lang="nan" data-form="" data-tags="warm healing" data-rating="8.1" data-hot="69">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="那年夏天的信" style="object-position:40% 50%"><span class="pc-badge">爱情</span></span>
+          <span class="pc-title">那年夏天的信</span>
+          <span class="pc-sub">电影 · 2003 · 中国台湾</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="25" data-type="movie" data-genre="plot family history" data-sub="" data-region="cn huayu" data-year="1987" data-lang="zh" data-form="" data-tags="classic warm" data-rating="8.9" data-hot="55">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="城南旧影" style="object-position:60% 50%"><span class="pc-badge">剧情</span></span>
+          <span class="pc-title">城南旧影</span>
+          <span class="pc-sub">电影 · 1987 · 中国大陆</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="26" data-type="movie" data-genre="musical music biography comedy" data-sub="" data-region="in" data-year="1972" data-lang="hi" data-form="" data-tags="classic healing" data-rating="8.5" data-hot="48">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="老放映机" style="object-position:70% 60%"><span class="pc-badge">歌舞</span></span>
+          <span class="pc-title">老放映机</span>
+          <span class="pc-sub">电影 · 1972 · 印度</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="27" data-type="movie" data-genre="horror thriller mystery" data-sub="horror_thriller psycho" data-region="us ca oumei" data-year="2024" data-lang="en" data-form="" data-tags="brainy" data-rating="7.6" data-hot="77">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-08.jpg" alt="午夜回声" style="object-position:20% 50%"><span class="pc-badge">恐怖</span></span>
+          <span class="pc-title">午夜回声</span>
+          <span class="pc-sub">电影 · 2024 · 美国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="28" data-type="movie" data-genre="scifi disaster horror thriller" data-sub="apocalypse zombie" data-region="kr" data-year="2022" data-lang="ko" data-form="net" data-tags="brainy" data-rating="7.9" data-hot="76">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="末日静默" style="object-position:20% 60%"><span class="pc-badge">灾难</span></span>
+          <span class="pc-title">末日静默</span>
+          <span class="pc-sub">电影 · 2022 · 韩国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="29" data-type="movie" data-genre="western action adventure" data-sub="gunfight" data-region="us oumei" data-year="1968" data-lang="en" data-form="" data-tags="classic" data-rating="8.7" data-hot="50">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="荒原镖客" style="object-position:30% 50%"><span class="pc-badge">西部</span></span>
+          <span class="pc-title">荒原镖客</span>
+          <span class="pc-sub">电影 · 1968 · 美国</span>
+        </a>
+        <a class="poster-card" href="detail.html" data-rank="30" data-type="short" data-genre="shortfilm plot fantasy" data-sub="" data-region="jp" data-year="2024" data-lang="ja" data-form="shortfilm" data-tags="healing warm" data-rating="8.2" data-hot="62">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="最后一班车" style="object-position:75% 50%"><span class="pc-badge">短片</span></span>
+          <span class="pc-title">最后一班车</span>
+          <span class="pc-sub">短剧 · 2024 · 日本</span>
+        </a>
+      </div>
+
+      <div class="rec-empty">
+        <h3>这个组合下暂时没有内容</h3>
+        <p>试试放宽类型、地区或年份；豆瓣没有收录这个组合时，这里不会显示结果。</p>
+        <button class="btn btn-fill btn-sm" type="button" id="emptyReset">清除全部筛选</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  // ── 顶部胶囊滑块 ──
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+
+  // ── 推荐二级页：顶部类型标签 + 左侧豆瓣词表筛选，纯前端演示数据 ──
+  const root = document.documentElement;
+  const wall = document.getElementById('recWall');
+  const cards = [...wall.querySelectorAll('.poster-card')];
+  const typeBtns = [...document.querySelectorAll('.rec-type button')];
+  const summary = document.getElementById('recSummary');
+  const note = document.getElementById('recNote');
+  const activeCount = document.getElementById('activeCount');
+  const subGroup = document.getElementById('subGroup');
+  const subChips = document.getElementById('subChips');
+
+  // 豆瓣实测：排序只有 T 综合 / U 近期热度 / R 首映时间 / S 高分优先
+  const SORT_LABEL = { T: '综合排序', U: '近期热度', R: '首映时间', S: '高分优先' };
+  // 类型二级细分走豆瓣关键词标签（tags=动作,武侠 实测可组合）
+  const SUBGENRES = {
+    action: [['wuxia', '武侠'], ['cop', '警匪'], ['gunfight', '枪战']],
+    romance: [['youth', '青春'], ['urban', '都市'], ['costume', '古装']],
+    horror: [['horror_thriller', '惊悚'], ['zombie', '丧尸'], ['psycho', '心理']],
+    scifi: [['space', '太空'], ['apocalypse', '末世'], ['cyberpunk', '赛博朋克']]
+  };
+  const FILTER_KEYS = ['sort', 'genre', 'sub', 'region', 'year', 'lang', 'form', 'tag'];
+  const MULTI_KEYS = ['genre', 'sub', 'region', 'year', 'lang', 'form', 'tag'];
+  const filters = { sort: 'T', genre: [], sub: [], region: [], year: [], lang: [], form: [], tag: [] };
+  let type = 'all';
+
+  const tokens = s => String(s || '').split(' ').filter(Boolean);
+  const isYear = v => /^[0-9]{4}$/.test(v);
+  const decadeOf = y => y >= 2020 ? '2020s' : y >= 2010 ? '2010s' : y >= 2000 ? '2000s' : y >= 1990 ? '90s' : y >= 1980 ? '80s' : y >= 1970 ? '70s' : y >= 1960 ? '60s' : 'earlier';
+
+  function setType(t) {
+    type = t;
+    typeBtns.forEach(x => x.setAttribute('aria-selected', String(x.dataset.type === t)));
+  }
+
+  // 组内多选：排序单选；其余各组可多选，「全部」= 清空该组；再次点击已选项取消
+  function syncGroup(group) {
+    const key = group.dataset.filter;
+    const sel = filters[key];
+    group.querySelectorAll('.fchip').forEach(x => {
+      const v = x.dataset.value;
+      const on = key === 'sort' ? v === filters.sort : (v === 'all' ? sel.length === 0 : sel.includes(v));
+      x.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function syncAll() {
+    document.querySelectorAll('.fchips[data-filter]').forEach(g => {
+      if (g.dataset.filter !== 'sub') syncGroup(g);
+    });
+  }
+
+  // 类型细分：选中 动作 / 爱情 / 恐怖 / 科幻 时出现对应细分（可多选）；同时选中多个类型时取并集
+  function renderSub() {
+    const lists = filters.genre.map(g => SUBGENRES[g]).filter(Boolean);
+    if (!lists.length) {
+      subGroup.dataset.active = 'false';
+      filters.sub = [];
+      subChips.innerHTML = '';
+      return;
+    }
+    subGroup.dataset.active = 'true';
+    const seen = new Set();
+    const merged = [];
+    lists.forEach(l => l.forEach(([v, label]) => { if (!seen.has(v)) { seen.add(v); merged.push([v, label]); } }));
+    filters.sub = filters.sub.filter(v => seen.has(v));
+    subChips.innerHTML = [['all', '全部']].concat(merged).map(([v, label]) =>
+      '<button class="fchip" type="button" aria-pressed="' + (v === 'all' ? filters.sub.length === 0 : filters.sub.includes(v)) + '" data-value="' + v + '">' + label + '</button>'
+    ).join('');
+  }
+
+  // 组间 AND、组内 OR：每组没选就不限；选了多个则命中任意一个即可
+  function match(c) {
+    const d = c.dataset;
+    if (type !== 'all' && d.type !== type) return false;
+    const hitAny = (toks, sel) => sel.length === 0 || sel.some(v => toks.includes(v));
+    if (!hitAny(tokens(d.genre), filters.genre)) return false;
+    if (!hitAny(tokens(d.sub), filters.sub)) return false;
+    if (!hitAny(tokens(d.region), filters.region)) return false;
+    if (filters.year.length) {
+      const y = Number(d.year);
+      const dec = decadeOf(y);
+      if (!filters.year.some(v => isYear(v) ? String(y) === v : dec === v)) return false;
+    }
+    if (!hitAny(tokens(d.lang), filters.lang)) return false;
+    if (!hitAny(tokens(d.form), filters.form)) return false;
+    if (!hitAny(tokens(d.tags), filters.tag)) return false;
+    return true;
+  }
+
+  // 排序：综合 = 原始顺序；近期热度 = hot 降序；首映时间 = 年份降序；高分优先 = rating 降序
+  const sorters = {
+    T: (a, b) => Number(a.dataset.rank) - Number(b.dataset.rank),
+    U: (a, b) => Number(b.dataset.hot) - Number(a.dataset.hot) || Number(a.dataset.rank) - Number(b.dataset.rank),
+    R: (a, b) => Number(b.dataset.year) - Number(a.dataset.year) || Number(a.dataset.rank) - Number(b.dataset.rank),
+    S: (a, b) => Number(b.dataset.rating) - Number(a.dataset.rating) || Number(a.dataset.rank) - Number(b.dataset.rank)
+  };
+
+  function apply() {
+    const visible = cards.filter(match).sort(sorters[filters.sort]);
+    visible.forEach(c => { c.hidden = false; wall.appendChild(c); });
+    cards.forEach(c => { if (!visible.includes(c)) c.hidden = true; });
+    const n = visible.length;
+    summary.innerHTML = n
+      ? '共 <b>' + n + '</b> 部 · 豆瓣推荐 · ' + SORT_LABEL[filters.sort]
+      : '没有符合条件的内容';
+    if (!n) {
+      note.innerHTML = '<span class="fail">没有结果 · 试试放宽筛选，或清除筛选</span>';
+    } else if (filters.sort !== 'T') {
+      note.innerHTML = '已按' + SORT_LABEL[filters.sort] + '排序 · 已匹配到你的点播源';
+    } else {
+      note.innerHTML = '已匹配到你的点播源 · 可直接播放';
+    }
+    const picked = (filters.sort !== 'T' ? 1 : 0) + MULTI_KEYS.reduce((sum, k) => sum + filters[k].length, 0);
+    activeCount.textContent = picked ? '已选 ' + picked + ' 项' : '未加筛选';
+    root.dataset.state = n ? (root.dataset.state === 'none' ? 'default' : root.dataset.state) : 'none';
+  }
+
+  typeBtns.forEach(b => b.addEventListener('click', () => { setType(b.dataset.type); apply(); }));
+
+  // 事件委托：类型细分的按钮是动态生成的，统一挂在每个 .fchips 容器上
+  document.querySelectorAll('.fchips[data-filter]').forEach(group => {
+    group.addEventListener('click', e => {
+      const b = e.target.closest('.fchip');
+      if (!b) return;
+      const key = group.dataset.filter;
+      const v = b.dataset.value;
+      if (key === 'sort') {
+        filters.sort = v;
+      } else if (v === 'all') {
+        filters[key] = [];
+      } else {
+        const arr = filters[key];
+        const i = arr.indexOf(v);
+        if (i >= 0) arr.splice(i, 1); else arr.push(v);
+      }
+      syncGroup(group);
+      if (key === 'genre') renderSub();
+      apply();
+    });
+  });
+
+  function resetAll() {
+    filters.sort = 'T';
+    MULTI_KEYS.forEach(k => { filters[k] = []; });
+    setType('all');
+    syncAll();
+    renderSub();
+    apply();
+  }
+  document.getElementById('resetFilters').addEventListener('click', resetAll);
+  document.getElementById('emptyReset').addEventListener('click', resetAll);
+
+  // 设计稿状态直达：?state=movie / action（动作+科幻多选并显示类型细分）/ none
+  const qsState = new URLSearchParams(location.search).get('state');
+  if (qsState === 'movie') type = 'movie';
+  if (qsState === 'action') filters.genre = ['action', 'scifi'];
+  if (qsState === 'none') { filters.genre = ['musical']; filters.region = ['dk']; filters.year = ['1960s']; }
+  setType(type);
+  syncAll();
+  renderSub();
+  apply();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="full:有节目单, empty:源无节目单">
+<title>节目单 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* 本屏：行高随屏均分，格子上不压字 */
+  .epg-body { display: grid; grid-auto-rows: minmax(0, 1fr); }
+  .epg-row { min-height: 0; }
+</style>
+</head>
+<body>
+<div class="epg">
+  <div class="epg-head">
+    <a class="back-btn" href="live.html" aria-label="返回直播">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6"/></svg>
+    </a>
+    <h1>节目单</h1>
+    <span class="now" aria-label="当前时间">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/></svg>
+      现在 20:00 · 央视 35 个频道
+    </span>
+  </div>
+
+  <!-- 全屏网格：固定频道列 + 顶部时间尺 + 按实际时长定宽 + 当前时间竖线 + 过去/正在播/稍后三档明暗 -->
+  <div class="epg-grid" id="grid" style="--epg-ch:284px;--slots:8;--now:0.5">
+    <div class="epg-ruler">
+      <div class="corner">频道</div>
+      <div class="times">
+        <span>18:00</span><span>18:30</span><span>19:00</span><span>19:30</span><span>20:00</span><span>20:30</span><span>21:00</span><span>21:30</span>
+      </div>
+    </div>
+
+    <div class="epg-body" id="body">
+      <!-- 01 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">01</span><span class="nm">CCTV-1 综合</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:12.5%"><span class="t">晚间新闻</span><span class="tm">18:00–18:30</span></button>
+          <button class="epg-cell past" type="button" style="width:12.5%"><span class="t">焦点访谈</span><span class="tm">18:30–19:00</span></button>
+          <button class="epg-cell past" type="button" style="width:12.5%"><span class="t">新闻联播</span><span class="tm">19:00–19:30</span></button>
+          <button class="epg-cell now" type="button" style="width:37.5%"><span class="t">电视剧：山海之间</span><span class="tm">19:30–21:00</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">晚间新闻</span><span class="tm">21:00–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">纪录片：山河</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">02</span><span class="nm">CCTV-2 财经</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:25%"><span class="t">财经晚报</span><span class="tm">18:00–19:00</span></button>
+          <button class="epg-cell past" type="button" style="width:12.5%"><span class="t">消费主张</span><span class="tm">19:00–19:30</span></button>
+          <button class="epg-cell now" type="button" style="width:25%"><span class="t">经济半小时</span><span class="tm">19:30–20:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:25%"><span class="t">对话</span><span class="tm">20:30–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">财经夜读</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 05：焦点所在行 -->
+      <div class="epg-row">
+        <div class="epg-ch focused"><span class="no">05</span><span class="nm">CCTV-5 体育</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:25%"><span class="t">体育新闻</span><span class="tm">18:00–19:00</span></button>
+          <button class="epg-cell past" type="button" style="width:12.5%"><span class="t">篮球公园</span><span class="tm">19:00–19:30</span></button>
+          <button class="epg-cell now" type="button" data-focused="true" id="focusCell" style="width:50%"><span class="t">天下足球</span><span class="tm">19:30–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">体育世界</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">06</span><span class="nm">CCTV-6 电影</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell now" type="button" style="width:62.5%"><span class="t">电影：长夜将明</span><span class="tm">18:00–20:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:37.5%"><span class="t">电影：沙丘之上</span><span class="tm">20:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">08</span><span class="nm">CCTV-8 电视剧</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:43.75%"><span class="t">电视剧：庭院深深 第 12 集</span><span class="tm">18:00–19:45</span></button>
+          <button class="epg-cell now" type="button" style="width:43.75%"><span class="t">电视剧：庭院深深 第 13 集</span><span class="tm">19:45–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">星推荐</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">10</span><span class="nm">CCTV-10 科教</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:37.5%"><span class="t">自然传奇</span><span class="tm">18:00–19:30</span></button>
+          <button class="epg-cell now" type="button" style="width:25%"><span class="t">探索·发现</span><span class="tm">19:30–20:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">人物</span><span class="tm">20:30–21:00</span></button>
+          <button class="epg-cell soon" type="button" style="width:25%"><span class="t">百家讲坛</span><span class="tm">21:00–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">11</span><span class="nm">CCTV-11 戏曲</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:37.5%"><span class="t">名段欣赏</span><span class="tm">18:00–19:30</span></button>
+          <button class="epg-cell now" type="button" style="width:50%"><span class="t">空中剧院：京剧《锁麟囊》</span><span class="tm">19:30–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">戏曲采风</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">12</span><span class="nm">CCTV-12 社会与法</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:25%"><span class="t">一线</span><span class="tm">18:00–19:00</span></button>
+          <button class="epg-cell past" type="button" style="width:16.67%"><span class="t">天网</span><span class="tm">19:00–19:40</span></button>
+          <button class="epg-cell now" type="button" style="width:20.83%"><span class="t">法律讲堂</span><span class="tm">19:40–20:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:25%"><span class="t">道德观察</span><span class="tm">20:30–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">热线 12</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="epg-row">
+        <div class="epg-ch"><span class="no">13</span><span class="nm">CCTV-13 新闻</span></div>
+        <div class="epg-lane">
+          <button class="epg-cell past" type="button" style="width:37.5%"><span class="t">新闻直播间</span><span class="tm">18:00–19:30</span></button>
+          <button class="epg-cell now" type="button" style="width:25%"><span class="t">新闻 1+1</span><span class="tm">19:30–20:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:25%"><span class="t">新闻直播间</span><span class="tm">20:30–21:30</span></button>
+          <button class="epg-cell soon" type="button" style="width:12.5%"><span class="t">环球视线</span><span class="tm">21:30–22:00</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 当前时间竖线：20:00 落在 18:00–22:00 的 50% 处 -->
+    <div class="epg-nowline" aria-hidden="true"></div>
+    <!-- 无 EPG 时网格内只显示这一行说明，不伪造节目 -->
+    <div class="epg-none">这个直播源没有提供节目单（EPG）。</div>
+  </div>
+
+  <!-- 焦点格详情：紧贴网格下方独立成条，不遮挡任何节目格；无 EPG 时说明「暂无」 -->
+  <div class="epg-pop" id="pop" role="status">
+    <div class="ep-main">
+      <div class="ep-meta"><span class="chn">CCTV-5 体育</span><span>·</span><span class="for-full">正在播出</span><span class="for-empty">节目单</span></div>
+      <h3 class="for-full">天下足球</h3>
+      <h3 class="for-empty">暂无节目单</h3>
+      <div class="ep-time for-full">19:30 – 21:30 · 已播 30 分钟，还剩 90 分钟</div>
+      <div class="ep-time for-empty">当前测试源（cn.m3u）没有提供 EPG 地址，所以这个频道没有节目信息。</div>
+    </div>
+    <p class="for-full">每周一晚的足球周刊：复盘本轮欧洲联赛与国内赛场，讲述球场内外的故事，带来一周绿茵精华。</p>
+    <p class="for-empty">节目单恢复后会自动显示，不需要任何操作。现在按 OK 仍然可以直接观看这个频道。</p>
+  </div>
+</div>
+
+<script>
+  // 频道列加宽到 284，让「CCTV-12 社会与法」完整显示
+  const grid = document.getElementById('grid');
+  grid.style.setProperty('--epg-ch', '284px');
+</script>
+</body>
+</html>

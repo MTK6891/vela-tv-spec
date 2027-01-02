@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high" data-state="empty">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<meta name="dsh-states" content="empty:首页无内容, error:源更新失败, nolive:直播源为空">
+<title>空状态 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* 本屏：同一首页外壳的三种空态（无源/更新失败/直播源为空），不伪造影片 */
+  .empty-wrap { padding: clamp(20px, 2.4vw, 44px) var(--side) 0; }
+  .empty-wrap .empty-state { min-height: clamp(360px, 46vh, 560px); align-content: center; }
+  .empty-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+  .empty-actions .btn-fill { background: var(--glass-fill); }
+  .empty-actions .btn-fill:hover { background: var(--glass-fill-strong); }
+  .empty-actions .btn-fill:focus-visible { background: var(--glass-fill-strong); color: #fff; }
+  .empty-wrap .empty-state p { max-width: 34em; }
+  .st-detail { margin-top: 14px; padding: 10px 16px; border-radius: 12px; background: rgb(0 0 0 / 0.26); font-size: var(--text-sm); color: var(--text-2); text-align: left; line-height: 1.6; }
+  .st-detail code { font-family: var(--font-mono); color: #fff; }
+  .src-list-mini { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+  .src-list-mini span { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: var(--r-full); background: rgb(255 255 255 / 0.07); font-size: var(--text-sm); color: rgb(255 255 255 / 0.82); }
+  .src-list-mini i { width: 8px; height: 8px; border-radius: 50%; }
+  .src-list-mini .o { background: var(--ok); }
+  .src-list-mini .u { background: #9a9da1; }
+  .src-list-mini .f { background: var(--danger); }
+  html[data-state="empty"] .only-error, html[data-state="empty"] .only-nolive,
+  html[data-state="error"] .only-empty, html[data-state="error"] .only-nolive,
+  html[data-state="nolive"] .only-empty, html[data-state="nolive"] .only-error { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <span class="brand" aria-hidden="true">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </span>
+  </header>
+
+  <main class="page">
+    <!-- 首页无内容：不显示 Hero、不伪造影片 -->
+    <div class="empty-wrap only-empty">
+      <section class="empty-state" aria-label="暂无内容">
+        <div class="es-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5l-5 2.5z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>还没有可看的内容</h3>
+        <p>Vela TV 不内置影视。先更新源仓库，拿到可用的点播与直播源后，首页会按你的源自动出现内容行。</p>
+        <div class="empty-actions">
+          <a class="btn btn-primary" href="sources.html">去更新源</a>
+          <a class="btn btn-fill" href="onboarding.html">重新看引导</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 更新失败：首页不报错刷屏，用一条状态细栏说明并可重试 -->
+    <div class="only-error">
+      <div class="empty-wrap">
+        <a class="status-rail" href="sources.html" style="margin:0 0 14px;padding:0 16px;min-height:52px;background:var(--glass-fill);border-radius:16px">
+          <span class="dot warn" aria-hidden="true"></span>
+          <span class="grow"><strong>源更新失败</strong> · 正在使用上次成功更新的源 · 点这里重试</span>
+          <span class="go">去重试
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg>
+          </span>
+        </a>
+        <section class="empty-state" aria-label="更新失败">
+          <div class="es-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <h3>没能从源仓库拿到更新</h3>
+          <p>可能是网络不通，或者源仓库暂时不可用。上次可用的源还在，不会因为这次失败就清空。</p>
+          <div class="st-detail">
+            错误：<code>manifest.json</code> 请求超时（10 秒）· 重试 1/2<br>
+            上次成功：今天 02:10 · 点播 6 个源可用 · 直播 1 个源
+          </div>
+          <div class="empty-actions">
+            <a class="btn btn-primary" href="sources.html">立即重试</a>
+            <a class="btn btn-fill" href="settings.html">检查设置</a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 直播源为空 -->
+    <div class="empty-wrap only-nolive">
+      <section class="empty-state" aria-label="直播源为空">
+        <div class="es-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>直播源里暂时没有可用频道</h3>
+        <p>当前源清单的直播订阅为空，或频道全部不可用。可以更新源，或换一个带频道的直播源。</p>
+        <div class="src-list-mini">
+          <span><i class="o"></i>iptv-org-cn · m3u · 167 个频道</span>
+          <span><i class="u"></i>其他订阅 · 0 个</span>
+        </div>
+        <div class="empty-actions">
+          <a class="btn btn-primary" href="sources.html">更新直播源</a>
+          <a class="btn btn-fill" href="home.html">回首页看点什么</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+  // 首页头图区在无内容时不占位：本屏整页用 Page 底色更安静（顶栏不加遮罩，保持与其它页一致）
+  document.querySelector('.app').style.background = 'var(--page)';
+</script>
+</body>
+</html>

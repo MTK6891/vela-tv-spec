@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="248 232 528 560" width="528" height="560">
+  <defs>
+    <linearGradient id="left-sail-grad" x1="16%" y1="6%" x2="86%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="36%" stop-color="#F7F8FA" />
+      <stop offset="72%" stop-color="#E4E7EE" />
+      <stop offset="100%" stop-color="#D2D6DF" />
+    </linearGradient>
+    <linearGradient id="right-sail-grad" x1="86%" y1="6%" x2="14%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#F6F7F9" />
+      <stop offset="76%" stop-color="#E3E6ED" />
+      <stop offset="100%" stop-color="#D1D5DE" />
+    </linearGradient>
+    <linearGradient id="blue-sail-grad" x1="48%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#003E9C" />
+      <stop offset="28%" stop-color="#0066E0" />
+      <stop offset="68%" stop-color="#0A84FF" />
+      <stop offset="100%" stop-color="#2296FF" />
+    </linearGradient>
+    <linearGradient id="blue-ao" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#001D4D" stop-opacity="0.58" />
+      <stop offset="45%" stop-color="#003380" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="left-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#9BA3B4" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="right-rim" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#9BA3B4" stop-opacity="0.35" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <path id="path-left" d="M 278 260 C 392 304, 480 388, 520 498 C 472 556, 432 626, 406 702 C 368 666, 328 650, 294 646 C 352 518, 346 382, 278 260 Z" />
+    <path id="path-right" d="M 744 412 C 622 454, 516 550, 450 754 C 512 706, 588 684, 662 702 C 630 588, 654 484, 744 412 Z" />
+    <path id="path-blue" d="M 744 412 C 692 496, 674 586, 704 670 C 680 668, 660 666, 642 666 C 638 576, 666 482, 744 412 Z" />
+    <clipPath id="clip-left"><use href="#path-left" /></clipPath>
+    <clipPath id="clip-right"><use href="#path-right" /></clipPath>
+    <clipPath id="clip-blue"><use href="#path-blue" /></clipPath>
+  </defs>
+  <g filter="url(#soft-shadow)">
+    <g clip-path="url(#clip-blue)">
+      <rect x="620" y="395" width="145" height="295" fill="url(#blue-sail-grad)" />
+      <rect x="620" y="395" width="70" height="295" fill="url(#blue-ao)" />
+    </g>
+    <use href="#path-blue" fill="none" stroke="url(#blue-sail-grad)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+    <g clip-path="url(#clip-left)">
+      <rect x="260" y="240" width="280" height="480" fill="url(#left-sail-grad)" />
+    </g>
+    <use href="#path-left" fill="none" stroke="url(#left-sail-grad)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+    <use href="#path-left" fill="none" stroke="url(#left-rim)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+    <g clip-path="url(#clip-right)">
+      <rect x="435" y="395" width="330" height="380" fill="url(#right-sail-grad)" />
+    </g>
+    <use href="#path-right" fill="none" stroke="url(#right-sail-grad)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+    <use href="#path-right" fill="none" stroke="url(#right-rim)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+  </g>
+</svg>

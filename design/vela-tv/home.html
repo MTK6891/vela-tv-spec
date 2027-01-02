@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-accent="white" data-reduced-motion="false" data-tier="high">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dsh-design" content="app 1920x1080">
+<title>首页 · Vela TV</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 顶部：左侧品牌 + 胶囊标签组（玻璃胶囊底，无整条背景遮罩）；右上角源状态胶囊，点进源管理 -->
+  <header class="tabbar" id="tabbar" data-mode="both">
+    <a class="brand" href="home.html" aria-label="Vela TV 首页">
+      <span class="mark"><img src="assets/logo.svg" alt=""></span>
+      Vela TV
+    </a>
+    <nav class="tabs" aria-label="主导航">
+      <span class="tab-pill" aria-hidden="true"></span>
+      <a class="tab" href="search.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35 -4.35"/></svg>
+        <span class="tab-label">搜索</span>
+      </a>
+      <a class="tab" href="home.html" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>
+        <span class="tab-label">首页</span>
+      </a>
+      <a class="tab" href="live.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8 2.5l4 3.5l4 -3.5"/><path d="M10.5 10.5l4 2.25l-4 2.25z" fill="currentColor" stroke="none"/></svg>
+        <span class="tab-label">直播</span>
+      </a>
+      <a class="tab" href="history.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3 -6.7"/><path d="M3 4.5v4.5h4.5"/><path d="M12 7.5v5l3.2 1.9"/></svg>
+        <span class="tab-label">历史</span>
+      </a>
+      <a class="tab" href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="tab-label">设置</span>
+      </a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="src-pill" href="sources.html" aria-label="源状态：正常，点进源管理">
+      <span class="dot" aria-hidden="true"></span>
+      <strong>源正常</strong>
+      <span class="sep" aria-hidden="true"></span>
+      <span>更新 02:10</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>点播 6 · 直播 1</span>
+    </a>
+  </header>
+
+  <main class="page">
+
+    <!-- 主推区：左右填满屏幕，约 60% 屏高；8–10 秒轮播，淡入淡出 + 当前图 Ken Burns 1.0→1.03 -->
+    <section class="hero" id="hero" aria-label="今日主推">
+      <div class="hero-slide" data-active="true">
+        <img src="assets/ai-photo-scenery-02.jpg" alt="蓝调时刻的城市天际线" style="--pos:62% 36%">
+      </div>
+      <div class="hero-slide" data-active="false">
+        <img src="assets/ai-photo-scenery-01.jpg" alt="晨雾中的山和小村庄" style="--pos:50% 46%">
+      </div>
+      <div class="hero-slide" data-active="false">
+        <img src="assets/ai-photo-scenery-07.jpg" alt="光影分明的沙漠沙丘" style="--pos:50% 44%">
+      </div>
+
+      <div class="hero-body" id="heroBody">
+        <p class="hero-kicker"><span class="dot"></span>今日主推</p>
+        <h1 class="hero-title" id="heroTitle">长夜将明</h1>
+        <div class="hero-meta" id="heroMeta">
+          <span>剧集</span><i class="sep"></i><span>2026</span><i class="sep"></i><span>全 12 集</span><i class="sep"></i><span>剧情 · 悬疑</span>
+        </div>
+        <p class="hero-desc" id="heroDesc">入夜后的城市只剩河面还亮着灯。一名夜班电台主持人收到一段来自三年前的录音，循着声音找去，发现整座城都在替同一个人保守秘密。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="detail.html">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5z"/></svg>
+            播放
+          </a>
+          <a class="btn btn-glass" href="detail.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
+            更多信息
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-dots" role="tablist" aria-label="主推轮播">
+        <button type="button" aria-current="true" aria-label="第 1 部：长夜将明"></button>
+        <button type="button" aria-current="false" aria-label="第 2 部：雾山来信"></button>
+        <button type="button" aria-current="false" aria-label="第 3 部：沙丘之上"></button>
+      </div>
+    </section>
+
+    <!-- 1 继续观看（本机，有才显示） -->
+    <section class="section" aria-labelledby="t-continue">
+      <div class="section-head">
+        <h2 class="section-title" id="t-continue">继续观看</h2>
+        <a class="section-more" href="history.html">全部 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg></a>
+      </div>
+      <div class="rail">
+        <a class="cw-card" href="player.html" style="--p:46%">
+          <img src="assets/ai-photo-scenery-01.jpg" alt="晨雾中的山和小村庄" style="object-position:50% 42%">
+          <span class="cw-title">雾山来信</span>
+          <span class="cw-sub">第 4 集 · 还剩 23 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:28%">
+          <img src="assets/ai-photo-scenery-08.jpg" alt="平静湖面上的木船和倒影" style="object-position:50% 52%">
+          <span class="cw-title">静水之下</span>
+          <span class="cw-sub">还剩 1 小时 26 分</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:63%">
+          <img src="assets/ai-photo-scenery-04.jpg" alt="秋天的林间小路" style="object-position:50% 58%">
+          <span class="cw-title">林间四季</span>
+          <span class="cw-sub">第 2 集 · 还剩 18 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:18%">
+          <img src="assets/ai-photo-scenery-03.jpg" alt="航拍碧绿海滩" style="object-position:72% 50%">
+          <span class="cw-title">碧海追踪</span>
+          <span class="cw-sub">第 1 集 · 还剩 41 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+        <a class="cw-card" href="player.html" style="--p:77%">
+          <img src="assets/ai-photo-scenery-02.jpg" alt="蓝调时刻的城市天际线" style="object-position:58% 50%">
+          <span class="cw-title">长夜将明</span>
+          <span class="cw-sub">第 4 集 · 还剩 9 分钟</span>
+          <span class="cw-bar"><i></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2 收藏（本机，有才显示） -->
+    <section class="section" aria-labelledby="t-fav">
+      <div class="section-head">
+        <h2 class="section-title" id="t-fav">收藏</h2>
+        <a class="section-more" href="history.html">全部收藏 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg></a>
+      </div>
+      <div class="rail">
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">雾山来信</span>
+          <span class="pc-sub">剧集 · 更新至 6 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="林间四季" style="object-position:58% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">林间四季</span>
+          <span class="pc-sub">纪录片 · 全 8 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="碧海追踪" style="object-position:70% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">碧海追踪</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="长夜将明" style="object-position:56% 50%"><span class="fav-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.566z"/></svg></span></span>
+          <span class="pc-title">长夜将明</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3 推荐：大厂公开榜单匹配已启用点播源，带二级页（筛选 + 分类） -->
+    <section class="section" aria-labelledby="t-rec">
+      <div class="section-head">
+        <h2 class="section-title" id="t-rec">推荐</h2>
+        <a class="section-more" href="recommend.html">查看全部 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6"/></svg></a>
+      </div>
+      <div class="rail">
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-hotel-02.jpg" alt="庭院深深" style="object-position:64% 50%"><span class="pc-badge">热播</span></span>
+          <span class="pc-title">庭院深深</span>
+          <span class="pc-sub">剧集 · 全 36 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-01.jpg" alt="雾山来信" style="object-position:30% 50%"></span>
+          <span class="pc-title">雾山来信</span>
+          <span class="pc-sub">剧集 · 更新至 6 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-02.jpg" alt="长夜将明" style="object-position:56% 50%"></span>
+          <span class="pc-title">长夜将明</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-03.jpg" alt="碧海追踪" style="object-position:70% 50%"></span>
+          <span class="pc-title">碧海追踪</span>
+          <span class="pc-sub">剧集 · 全 12 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-04.jpg" alt="林间四季" style="object-position:58% 50%"></span>
+          <span class="pc-title">林间四季</span>
+          <span class="pc-sub">纪录片 · 全 8 集</span>
+        </a>
+        <a class="poster-card" href="detail.html">
+          <span class="pc-art"><img src="assets/ai-photo-scenery-07.jpg" alt="沙丘之上" style="object-position:50% 42%"></span>
+          <span class="pc-title">沙丘之上</span>
+          <span class="pc-sub">电影 · 2026</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // ── 顶部胶囊滑块：按当前标签位置定位，切换形态/缩放时重算 ──
+  const tabbar = document.getElementById('tabbar');
+  const pill = tabbar.querySelector('.tab-pill');
+  function placePill() {
+    const cur = tabbar.querySelector('.tab[aria-current="page"]');
+    if (!cur) return;
+    const box = tabbar.querySelector('.tabs').getBoundingClientRect();
+    const r = cur.getBoundingClientRect();
+    pill.style.setProperty('--pill-x', (r.left - box.left) + 'px');
+    pill.style.setProperty('--pill-w', r.width + 'px');
+  }
+  placePill();
+  window.addEventListener('resize', placePill);
+  // 顶栏：页面在顶端时全透明；向下滚动一段距离后渐显自下而上的暗色渐变，保证文字可读
+  function syncTabbarScrim() { tabbar.dataset.scrolled = String(window.scrollY > 24); }
+  syncTabbarScrim();
+  window.addEventListener('scroll', syncTabbarScrim, { passive: true });
+
+  // ── Hero 轮播：8–10 秒一次，淡入淡出 + Ken Burns；减弱动画时停止轮播并关闭推近 ──
+  const hero = document.getElementById('hero');
+  const slides = [...hero.querySelectorAll('.hero-slide')];
+  const dots = [...hero.querySelectorAll('.hero-dots button')];
+  const copy = [
+    { title: '长夜将明', meta: ['剧集', '2026', '全 12 集', '剧情 · 悬疑'], desc: '入夜后的城市只剩河面还亮着灯。一名夜班电台主持人收到一段来自三年前的录音，循着声音找去，发现整座城都在替同一个人保守秘密。' },
+    { title: '雾山来信', meta: ['剧集', '2026', '更新至 6 集', '剧情 · 家庭'], desc: '一封寄错地址的信，把离开山村十年的邮差重新带回雾里。山路还在，收信的人却换了一代。' },
+    { title: '沙丘之上', meta: ['电影', '2026', '2 小时 11 分', '剧情 · 冒险'], desc: '一支测绘队在沙丘之间迷了路。水只够三天，而他们发现地图上的那片绿洲，三十年前就不存在了。' },
+  ];
+  let idx = 0, timer = null;
+  const reduced = () => document.documentElement.dataset.reducedMotion === 'true';
+  function show(i, user) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.dataset.active = String(k === idx));
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === idx)));
+    document.getElementById('heroTitle').textContent = copy[idx].title;
+    document.getElementById('heroMeta').innerHTML = copy[idx].meta.map((m, k) => (k ? '<i class="sep"></i>' : '') + '<span>' + m + '</span>').join('');
+    document.getElementById('heroDesc').textContent = copy[idx].desc;
+    // 重启 Ken Burns：只有当前图在推近
+    slides.forEach(s => { const img = s.querySelector('img'); if (s.dataset.active === 'true') { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; } });
+    if (user) restart();
+  }
+  function restart() {
+    clearInterval(timer);
+    if (reduced()) return;
+    timer = setInterval(() => show(idx + 1), 9000);
+  }
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k, true); placePill(); }));
+  restart();
+</script>
+</body>
+</html>
